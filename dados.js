@@ -112,12 +112,6 @@ window.DADOS = {
       1
      ],
      [
-      "Conhecimento Insano (Cobras)",
-      5,
-      1,
-      1
-     ],
-     [
       "Consertos Elétricos",
       10,
       0,
@@ -515,7 +509,17 @@ window.DADOS = {
     }
    ],
    "guardado": [],
-   "cartas": []
+   "cartas": [
+    {
+     "slug": "sangue-nos-olhos",
+     "nome": "Sangue nos Olhos",
+     "descricao": "Desde o surto no templo de Yig, às vezes o Hawkes vê o que está por baixo da pele.",
+     "em_jogo": [],
+     "texto": "**Desde o surto no templo de Yig, às vezes você vê o que está por baixo da pele.**\n### O que é\n- Um talento insano. O seu Encontrar ganhou um alcance que nenhum homem são teria: enxergar a serpente escondida num rosto humano.\n- O quanto você vê depende do quanto você sabe do Mythos. Os números vêm do seu **Mythos de Cthulhu (8)** e de **um quinto do seu Encontrar (17)**. Se um dos dois subir, você passa a ver mais.\n### Como usar\n- Diga que está olhando \"por baixo\" de alguém e role Encontrar.\n- **Até 8:** você vê. Escamas, a pupila em fenda, a língua.\n- **De 9 a 17:** um lampejo. Escamas por um instante, ou não. Pode ser real, pode ser a sua ofidiofobia. O Mestre sabe; você não.\n- **Acima de 17:** nada além do que o Encontrar normal mostra.\n### O preço\n- Cada uso custa **1 de Sanidade**.\n- Insano no momento: não custa.\n- Forçar e falhar: pelo menos 1D6 de Sanidade.",
+     "tipo": "Talento insano",
+     "img": null
+    }
+   ]
   },
   {
    "slug": "frei-raul",
