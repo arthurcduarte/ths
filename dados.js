@@ -517,7 +517,7 @@ window.DADOS = {
      "em_jogo": [],
      "texto": "**Desde o surto no templo de Yig, às vezes você vê o que está por baixo da pele.**\n### O que é\n- Um talento insano. O seu Encontrar ganhou um alcance que nenhum homem são teria: enxergar a serpente escondida num rosto humano.\n- O quanto você vê depende do quanto você sabe do Mythos. Os números vêm do seu **Mythos de Cthulhu (8)** e de **um quinto do seu Encontrar (17)**. Se um dos dois subir, você passa a ver mais.\n### Como usar\n- Diga que está olhando \"por baixo\" de alguém e role Encontrar.\n- **Até 8:** você vê. Escamas, a pupila em fenda, a língua.\n- **De 9 a 17:** um lampejo. Escamas por um instante, ou não. Pode ser real, pode ser a sua ofidiofobia. O Mestre sabe; você não.\n- **Acima de 17:** nada além do que o Encontrar normal mostra.\n### O preço\n- Cada uso custa **1 de Sanidade**.\n- Insano no momento: não custa.\n- Forçar e falhar: pelo menos 1D6 de Sanidade.",
      "tipo": "Talento insano",
-     "img": "img/sangue-nos-olhos.webp?v=e4143301",
+     "img": "img/sangue-nos-olhos.webp?v=950c7f8d",
      "traco": 1
     }
    ]
@@ -1014,7 +1014,7 @@ window.DADOS = {
      "nome": "Ataque Psíquico e Possessão",
      "descricao": "Uma batalha de vontades, mente contra mente. Quem perde, fica sem forças ou sob o controle do outro.",
      "em_jogo": [],
-     "texto": "**Uma disputa de mente contra mente: POD contra POD.**\n### Custo\n- **Cada turno de ataque:** 1 ponto de magia.\n- **Possuir o alvo:** 1D4 de Sanidade.\n### Como funciona\n1. **Alcance:** você precisa ver o alvo ou estar a menos de 2 metros dele.\n2. **Role POD contra o POD do alvo** (teste resistido).\n3. **Você venceu:** o alvo perde 1D8 pontos de magia.\n4. **O alvo venceu:** você perde 1D8 pontos de magia.\n5. **Sem pontos de magia:** quem zerar cai inconsciente na hora, ou é possuído, se for essa a vontade do atacante.\n### Possessão\n- Permite induzir o possuído a uma ação, que pode prejudicar outra pessoa ou ele mesmo.\n- **Duração:** 1D4 rodadas.\n- **Estender:** mais 1D4 rodadas pedem um teste de POD Extremo.\n- Só funciona 1 vez por dia.\n- Não funciona em certas entidades dos Mythos.\n### Quem está em volta\n- Pode notar o alvo parecendo confuso ou com dor, mas não sabe o que de fato está acontecendo.",
+     "texto": "**Uma disputa de mente contra mente: POD contra POD.**\n### Custo\n- **Cada turno de ataque:** 1 ponto de magia.\n- **Possuir o alvo:** 1D4 de Sanidade.\n### Como funciona\n1. **Alcance:** você precisa ver o alvo ou estar a menos de 2 metros dele.\n2. **Role POD contra o POD do alvo** (teste resistido).\n3. **Você venceu:** o alvo perde 1D8 pontos de magia.\n4. **O alvo venceu:** você perde 1D8 pontos de magia.\n5. **Sem pontos de magia:** quem zerar cai inconsciente na hora, ou é possuído, se for essa a vontade do atacante.\n# Possessão\n- Permite induzir o possuído a uma ação, que pode prejudicar outra pessoa ou ele mesmo.\n- **Duração:** 1D4 rodadas.\n- **Estender:** mais 1D4 rodadas pedem um teste de POD Extremo.\n- Só funciona 1 vez por dia.\n- Não funciona em certas entidades dos Mythos.\n### Quem está em volta\n- Pode notar o alvo parecendo confuso ou com dor, mas não sabe o que de fato está acontecendo.",
      "tipo": "Poder psíquico",
      "img": "img/ataque-psiquico-e-possessao.webp?v=048ea1c2",
      "traco": 1
