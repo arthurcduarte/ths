@@ -255,23 +255,34 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .local { font-style:italic; font-size:12px; color:var(--tinta-clara); opacity:.85; margin:0 0 -6px; }
 .vazio { border:var(--fio) dashed #4a3d29; border-radius:3px; padding:18px; color:var(--tinta-clara); opacity:.75; font-size:12px; }
 /* Cards (feitiços, criaturas, regras): fechados, abrem com toque. Texto em markdown curto (ver md()) */
-.carta { padding:0; }
-.carta > summary { list-style:none; cursor:pointer; position:relative; padding:14px 34px 12px 14px; }
+.carta { padding:7px; position:relative; }
+.carta::after { content:''; position:absolute; inset:7px; border:var(--fio) solid var(--sangue); pointer-events:none; }
+.carta > summary { list-style:none; cursor:pointer; display:block; }
 .carta > summary::-webkit-details-marker { display:none; }
-.carta > summary .rot { display:block; margin-bottom:3px; }
-.carta > summary .nome-g { padding:0; border:0; margin:0; }
-.carta > summary .seta { position:absolute; right:13px; top:50%; margin-top:-5px; transition:transform .18s; }
-.carta:not([open]) > summary .seta { transform:rotate(-90deg); }
-.carta .corpo { border-top:var(--fio) solid var(--sangue); margin:0 9px; padding:16px 5px 18px; }
-.carta .ilus { display:block; width:100%; max-width:none; margin:0 0 16px; border-radius:2px; }
-.carta .ilus.traco { max-width:230px; margin-inline:auto; mix-blend-mode:multiply; }
-.carta .ilus-vazia { border:var(--fio) dashed var(--sangue); opacity:.55; height:120px; display:grid; place-items:center; margin-bottom:16px;
-  font-size:9px; letter-spacing:.22em; text-transform:uppercase; color:var(--sangue); }
+.carta > summary .rot { display:block; font-size:9px; font-weight:700; letter-spacing:.2em; -webkit-text-stroke:0; padding:4px 8px 2px; border-bottom:var(--fio) solid var(--sangue); }
+.carta .tit { position:relative; padding:12px 46px 12px; }
+.carta .tit .nome-g { font-family:var(--f-titulo); font-size:25px; line-height:1.08; letter-spacing:.04em; text-align:center; -webkit-text-stroke:.5px var(--tinta); text-wrap:balance; padding:0; border:0; margin:0; }
+.carta .tit .seta { position:absolute; right:14px; top:50%; width:17px; height:20px; margin-top:-10px; transition:transform .18s; }
+.carta:not([open]) .tit .seta { transform:rotate(-90deg); }
+.carta .tit .seta path { vector-effect:non-scaling-stroke; }
+.carta .corpo { padding:2px 12px 12px; }
+.carta .ilus { display:block; width:100%; margin:2px 0 16px; border-radius:2px; }
+.carta .fig { position:relative; width:201px; max-width:100%; aspect-ratio:1602/1081; margin:4px auto 16px; border:var(--fio) solid var(--sangue); }
+.carta .fig img { display:block; width:100%; height:100%; object-fit:contain; mix-blend-mode:multiply; }
+.carta .fig span { position:absolute; top:5px; left:6px; font-size:7.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); }
+.carta .desc, .carta .txt p.desc { font-weight:700; font-size:12.5px; line-height:1.35; text-align:center; text-wrap:balance; margin:0 2px 16px; }
 .carta .txt p { font-size:12px; line-height:1.5; margin:0 0 10px; text-align:left; hyphens:auto; }
 .carta .txt b { font-weight:700; }
-.carta .txt h3 { font-family:var(--f-titulo); font-size:17px; letter-spacing:.12em; text-transform:uppercase; color:var(--sangue);
-  -webkit-text-stroke:.6px var(--sangue); text-align:center; margin:20px 0 10px; display:flex; align-items:center; gap:10px; }
-.carta .txt h3::before, .carta .txt h3::after { content:''; flex:1; height:var(--fio); background:var(--sangue); }
+/* Hierarquia (01/12/2026): # parte (dois feitiços num card), ### seção (Custo...), #### subtítulo. Pontilhado de borda a borda da moldura. */
+.carta .txt h2.parte, .carta .txt h3 { position:relative; }
+.carta .txt h2.parte::before, .carta .txt h2.parte::after, .carta .txt h3::before { content:''; position:absolute; left:-12px; right:-12px; height:2px; background:var(--pt) 0 0/4px 2px repeat-x; }
+.carta .txt h2.parte::before, .carta .txt h3::before { top:0; }
+.carta .txt h2.parte::after { bottom:0; }
+.carta .txt h2.parte { font-family:var(--f-titulo); font-size:20px; letter-spacing:.06em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.5px var(--sangue); text-align:center; padding:11px 0 9px; margin:18px 0 0; }
+.carta .txt h3 { font-family:var(--f-maquina); font-weight:700; font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); padding:15px 0 0; margin:18px 0 10px; }
+.carta .txt h2.parte + h3 { margin-top:0; }
+.carta .txt h2.parte + h3::before { display:none; }
+.carta .txt > :first-child { margin-top:0; }
 .carta .txt h4 { font-weight:700; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); margin:12px 0 4px; }
 .carta .txt ul { margin:0 0 10px; padding:0; list-style:none; }
 .carta .txt li { font-size:12px; line-height:1.45; padding-left:15px; position:relative; margin-bottom:3px; }
@@ -282,6 +293,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .carta .txt .obs { font-style:italic; font-size:11px; opacity:.85; }
 .carta .txt .fecho { border-top:var(--fio) solid var(--sangue); border-bottom:var(--fio) solid var(--sangue); padding:9px 4px; text-align:center;
   font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; margin-top:14px; }
+.carta sup { font-size:.6em; vertical-align:.7em; line-height:0; }
 /* Ficha de criatura */
 .cri { display:grid; grid-template-columns:repeat(3,1fr); border:var(--fio) solid var(--sangue); margin-bottom:12px; }
 .cri > div { display:flex; justify-content:space-between; align-items:baseline; padding:6px 8px 5px; border-right:var(--fio) solid var(--sangue); border-bottom:var(--fio) solid var(--sangue); }
@@ -302,14 +314,14 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .nota-atq { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); text-align:right; margin-bottom:12px; }
 .poder .vercard, .tal .vercard { display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); text-decoration:none; padding:6px 0; }
 .poder .vercard .seta, .tal .vercard .seta { transform:rotate(-90deg); }
-.carta .fonte { margin-top:14px; font-size:8.2px; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); opacity:.7; display:flex; justify-content:space-between; }
+.carta .fonte { margin-top:18px; font-size:8.2px; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); opacity:.7; display:flex; justify-content:space-between; }
 </style>
 </head>
 <body>
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=b6e434d3"></script>
+<script src="dados.js?v=6b8a6274"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
    O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, talento ligado) fica só neste
@@ -452,7 +464,9 @@ function md(t) {
     if (ul && (num ? ul !== 'n' : !l.startsWith('- ') || ul === 'n')) { h += '</ul>'; ul = false; }
     if (!l) continue;
     if (num) { if (!ul) { h += '<ul class="passos">'; ul = 'n'; } h += '<li><b class="n">' + num[1] + '.</b> ' + inl(num[2]) + '</li>'; continue; }
-    if (l.startsWith('#### ')) h += '<h4>' + inl(l.slice(5)) + '</h4>';
+    if (!h && /^\*\*[^*]+\*\*$/.test(l)) h += '<p class="desc">' + inl(l.slice(2, -2)) + '</p>';
+    else if (l.startsWith('# ')) h += '<h2 class="parte">' + inl(l.slice(2)) + '</h2>';
+    else if (l.startsWith('#### ')) h += '<h4>' + inl(l.slice(5)) + '</h4>';
     else if (l.startsWith('### ')) h += '<h3>' + inl(l.slice(4)) + '</h3>';
     else if (l.startsWith('- ')) { if (!ul) { h += '<ul>'; ul = true; } h += '<li>' + inl(l.slice(2)) + '</li>'; }
     else if (l.startsWith('!! ')) h += '<p class="fecho">' + inl(l.slice(3)) + '</p>';
@@ -465,7 +479,7 @@ function md(t) {
 function comPoderes(h, ps) {
   if (!ps || !ps.length) return h.replace('<p>{{poderes}}</p>', '');
   const b = '<div class="pod"><div class="cab"><span>Poder</span><span>PM</span><span>SAN</span><span>Uso</span></div>' +
-    ps.map(p => '<div><span class="nm">' + esc(p.nome) + '</span><span class="v">' + esc(p.pm || '—') + '</span><span class="v">' + esc(p.san || '—') + '</span><span class="v">' + esc(p.uso || '—') + '</span></div>').join('') + '</div>' +
+    ps.map(p => '<div><span class="nm">' + esc(p.nome) + '</span><span class="v">' + esc(p.pm || '—').replace(/³/g, '<sup>3</sup>') + '</span><span class="v">' + esc(p.san || '—') + '</span><span class="v">' + esc(p.uso || '—') + '</span></div>').join('') + '</div>' +
     ps.map(p => '<h4>' + esc(p.nome) + '</h4><ul>' + (p.efeito || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>').join('');
   return h.includes('<p>{{poderes}}</p>') ? h.replace('<p>{{poderes}}</p>', b) : b + h;
 }
@@ -483,11 +497,11 @@ function poderes() { const tal = ((pj.ficha && pj.ficha.talentos) || []).map(t =
 function cardDoTalento(nome) { const c = (pj.cartas || []).find(x => x.slug && x.nome === nome); return c ? '<a class="vercard" href="#/' + pj.slug + '/cartas/' + c.slug + '">Ver o card ' + SETA + '</a>' : ''; }
 function cartas() {
   mesa.innerHTML = topo('#/' + pj.slug, pj.nome) + '<h1 class="pagina">Cards</h1>' +
-    (pj.cartas.length ? pj.cartas.map(c => '<details class="carta papel"' + (c.slug ? ' data-c="' + c.slug + '"' : '') + '><summary>' + (c.tipo ? '<span class="rot">' + esc(c.tipo) + '</span>' : '') + '<h2 class="nome-g">' + esc(c.nome) + '</h2>' + SETA + '</summary><div class="corpo">' +
-      (c.img ? '<img class="ilus' + (c.traco ? ' traco' : '') + '" decoding="async" src="' + c.img + '" alt="">' : '') +
+    (pj.cartas.length ? pj.cartas.map(c => '<details class="carta papel"' + (c.slug ? ' data-c="' + c.slug + '"' : '') + '><summary>' + (c.tipo ? '<span class="rot">' + esc(c.tipo) + '</span>' : '') + '<div class="tit"><h2 class="nome-g">' + esc(c.nome) + '</h2>' + SETA + '</div></summary><div class="corpo">' +
+      (c.img ? (c.traco ? '<div class="fig"><img decoding="async" src="' + c.img + '" alt=""><span>Fig. 1</span></div>' : '<img class="ilus" decoding="async" src="' + c.img + '" alt="">') : '') +
       (c.criatura && c.descricao ? '<p class="desc">' + esc(c.descricao) + '</p>' : '') + (c.criatura ? criatura(c.criatura) : '') +
       (!c.texto && !c.criatura && c.descricao ? '<p class="desc">' + esc(c.descricao) + '</p>' : '') + (c.texto ? '<div class="txt">' + comPoderes(md(c.texto), c.poderes) + '</div>' : '') +
-      (c.em_jogo && c.em_jogo.length ? '<div class="emjogo pontilhado"><h3>Em jogo</h3><ul>' + c.em_jogo.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
+      (c.em_jogo && c.em_jogo.length ? '<div class="txt"><h3>Em jogo</h3><ul>' + c.em_jogo.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '') +
       '<p class="fonte"><span>Two-Headed Serpent</span><span>Pulp Cthulhu</span></p></div></details>').join('')
       : '<p class="vazio">Nenhum card ainda. Os cards de poderes e rituais deste personagem vão aparecer aqui.</p>');
 }
