@@ -196,6 +196,36 @@ a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px dash
 .transcricao hr { border: 0; border-top: 2px dashed var(--linha); width: 100%; margin: 6px 0; }
 .sem-imagem { font-size: 14px; color: var(--tinta-suave); font-style: italic; margin: 0; }
 
+/* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
+   Mesma peça no site dos jogadores (8_Ferramentas/jogadores/modelo.html): mudar nos dois. */
+.doc-abas { display:grid; grid-template-columns:1fr 1fr; gap:7.7px; }
+.doc-abas button { height:38px; border:1.33px solid var(--sangue); border-radius:0; background:none; color:var(--sangue); font-family:var(--f-maquina); font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; padding:0 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+.doc-abas button .seta-doc { transform:rotate(-90deg); transition:transform .18s; }
+.doc-abas button[aria-expanded=true] { background:var(--sangue); color:var(--papel); }
+.doc-abas button[aria-expanded=true] .seta-doc { transform:none; }
+.seta-doc { width:9px; height:10px; flex:none; stroke:currentColor; fill:none; stroke-width:1.33; }
+.doc-gaveta { border:1.33px solid var(--sangue); margin-top:7.7px; padding:4px 12px; color:var(--tinta); font-family:var(--f-maquina); }
+.doc-gaveta[hidden] { display:none; }
+.doc-gaveta dl { margin:0; }
+.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); padding-top:9px; }
+.doc-gaveta dd { margin:0; font-size:13px; line-height:1.4; padding:1px 0 10px; }
+.doc-gaveta dd + dt { background:radial-gradient(circle at 1px 1px, var(--sangue) .95px, transparent 1.2px) 0 0/4px 2px repeat-x; }
+.doc-texto { padding:14px 12px 4px; font-size:13px; line-height:1.5; }
+.doc-texto p { margin:0 0 10px; }
+.doc-texto ul { margin:0 0 10px; padding:0; list-style:none; }
+.doc-texto li, .ficha .doc-texto li { border:0; padding:0 0 0 15px; margin-bottom:8px; position:relative; }
+.doc-texto li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
+.doc-texto hr { border:0; height:2px; margin:14px 0; background:radial-gradient(circle at 1px 1px, var(--sangue) .95px, transparent 1.2px) 0 0/4px 2px repeat-x; }
+.doc-texto blockquote { margin:0 0 10px; padding-left:12px; border-left:1.33px solid var(--sangue); font-style:italic; }
+.doc-papel { display:block; width:100%; margin:16px 0 0; padding:0; border:0; background:none; cursor:zoom-in; }
+.doc-papel img { display:block; width:100%; height:auto; border-radius:0; margin:0; filter:drop-shadow(0 2px 5px rgba(60,40,10,.4)); }
+@media (min-width:640px) { .doc-gaveta dd, .doc-texto { font-size:14.5px; } }
+.zoom { position:fixed; inset:0; z-index:50; background:#0a0705; touch-action:none; overflow:hidden; }
+.zoom img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transform-origin:50% 50%; will-change:transform; user-select:none; -webkit-user-drag:none; }
+.zoom .fechar { position:absolute; z-index:1; top:max(14px, env(safe-area-inset-top)); right:14px; display:inline-flex; color:var(--tinta-clara); background:none; border:0; font-family:var(--f-maquina); padding:10px; margin:-10px; cursor:pointer; }
+.zoom .fechar b { height:20px; border:1.33px solid var(--tinta-clara); background:#0a0705; font-size:9px; letter-spacing:.2em; padding:0 9px; line-height:19px; text-transform:uppercase; }
+.zoom .dica { position:absolute; bottom:max(16px, env(safe-area-inset-bottom)); left:0; right:0; margin:0; text-align:center; color:var(--tinta-clara); opacity:.6; font-size:8.2px; letter-spacing:.22em; text-transform:uppercase; pointer-events:none; }
+
 /* ---------- Galeria em tela cheia ---------- */
 .lupa { position: fixed; inset: 0; z-index: 50; background: rgba(8,6,4,.94); display: flex; align-items: center; justify-content: center;
   padding: calc(48px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }

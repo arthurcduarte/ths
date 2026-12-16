@@ -504,8 +504,26 @@ window.DADOS = {
     },
     {
      "nome": "Carta em português (documento da Caduceus)",
-     "descricao": "Documento em poder do grupo. O texto está no Caderno de Campo.",
-     "link": "caderno/"
+     "doc": {
+      "img": "img/ny3-carta-cerqueira-papel-tela.webp?v=2980dee9",
+      "grande": "img/ny3-carta-cerqueira-papel.webp?v=0f39efb2",
+      "registro": [
+       [
+        "Data",
+        "27 de fevereiro de 1933"
+       ],
+       [
+        "Encontrado por",
+        "Hawkes, na sala de arquivos do 7º andar do Edifício Meadham"
+       ],
+       [
+        "Situação",
+        "em mãos"
+       ]
+      ],
+      "rotulo": "Transcrição",
+      "texto": "<p><em>Carta do escritório da Caduceus em Santos, com anotações à mão atribuídas ao Dr. Gonçalves. Transcrição fiel ao original.</em></p>\n<hr />\n<p class=\"timbre\"><b>Papel timbrado:</b> CADUCEUS · MCMXII<br>\nFundação Caduceus<br>\nDepartamento de Logística e Apoio Regional · Setor América Latina<br>\nRua Elzébio Queiroz, 67 · Santos, SP · Brasil</p>\n\n<p>Dr. Sérgio Cerqueira. Chefe de Estação\nEscritório de Campo</p>\n<p>Atualização da Missão: Ilha da Queimada Grande.</p>\n<p>A pesquisa do Dr. Gonçalves se mostrou correta. Após seguirmos as suas sugestões, a equipe de campo na Ilha da Queimada Grande conseguiu estabilizar o portal. Infelizmente, eles foram incapazes de confirmar se o ponto de saída está localizado em Mu e tiveram que fechar a passagem pelo futuro próximo.</p>\n<p>O que nossa equipe de pesquisa não conseguiu determinar foi se o portal, ou seu ponto de saída, está sendo protegido. Pouco depois de abri-lo, a equipe de campo foi atacada por uma grande criatura reptiliana <em>(trecho sublinhado à mão)</em> não identificada. Esta criatura se mostrou não só violenta, mas também capaz de realizar algum ato de feitiçaria que resultou na morte de praticamente todos os nossos homens. Os corpos foram despedaçados, na maioria dos casos até o ponto de ficarem irreconhecíveis.</p>\n<p>Desde então, repomos a equipe de campo, e desejamos seguir com cuidado. Você é capaz de oferecer qualquer conselho sobre a natureza dessa entidade e como ela pode ser neutralizada?</p>\n<p>Dr. Cerqueira</p>\n<p>Santos, 27 de Fevereiro de 1933.</p>\n<hr />\n<p><strong>Anotação à mão, no pé da carta:</strong></p>\n<blockquote>\n<p>Isso soa como um velho inimigo, ainda guardando rancor pelos ancestrais de nosso mestre terem se utilizado do deus deles. Esperávamos que eles tivessem abandonado Yaddith-Gho nos milênios desde o desaparecimento de Mu, mas aparentemente eles são persistentes.</p>\n<p>Pode ser que a natureza deles seja reptiliana o bastante para que a Coroa Cobra forneça um meio de controlá-los ou neutralizá-los. As atividades do subsolo do Edifício seguem, mas acredito cada vez mais que os esforços de busca em Calcutá devam ser intensificados, pois pesquisas recentes apoiam nossa conjectura de que essa é a localização mais provável da coroa.</p>\n</blockquote>"
+     }
     }
    ],
    "guardado": [],
@@ -2712,8 +2730,26 @@ window.DADOS = {
     },
     {
      "nome": "O relatório sobre a Sonhadora (Recurso NY 5)",
-     "descricao": "Documento em poder do grupo. O texto está no Caderno de Campo.",
-     "link": "caderno/"
+     "doc": {
+      "img": "img/ny5-relatorio-goncalves-papel-tela.webp?v=b96d22b4",
+      "grande": "img/ny5-relatorio-goncalves-papel.webp?v=376a0e7d",
+      "registro": [
+       [
+        "Data",
+        "3 de maio de 1933"
+       ],
+       [
+        "Encontrado por",
+        "Moretti e Zapata, no laboratório do 7º andar do Edifício Meadham"
+       ],
+       [
+        "Situação",
+        "em mãos, com o Moretti"
+       ]
+      ],
+      "rotulo": "Transcrição",
+      "texto": "<p><em>Relatório datilografado do Dr. Victor Gonçalves, em papel timbrado da Caduceus. Transcrição fiel ao original.</em></p>\n<hr />\n<p class=\"timbre\"><b>Papel timbrado:</b> CADUCEUS · MCMXII</p>\n\n<p>Dr. Victor Gonçalves\n3 de maio de 1933</p>\n<p>Atualização sobre as atividades da Sonhadora</p>\n<p>Após termos conversado com os funcionários e agentes que interagiram com Tyranissh (frequentemente chamada de \"A Sonhadora\" por esses indivíduos), acreditamos ter descoberto alguns fatos preocupantes.</p>\n<ul>\n<li>A lealdade de Tyranissh não está com Yig ou Tsathoggua, mas com Ghatanothoa. Isso a torna um elemento imprevisível no conflito atual.</li>\n<li>Assim que soube do cisma entre nossa fé e os adoradores da abominação, ela se tornou abertamente hostil a ambos os lados. Tyranissh acredita que o seu povo \"perdeu o caminho\" e que é o papel dela \"corrigir os problemas que vocês criaram\".</li>\n<li>Ela tem apresentado um grau inquietante de interesse nas nossas experiências com tecnologia de hibridização. Na verdade, se suas alegações são confiáveis, ela pode até mesmo ter inventado esta tecnologia durante seus dias em Mu.</li>\n<li>Em conversas com alguns dos seus confidentes, Tyranissh expressou interesse em retornar a Mu e, em particular, à Cidadela. Junto com seu interesse na tecnologia de hibridização, isso me faz temer que ela tenha planos de fazer uso das instalações para mudar esse planeta em uma escala inimaginável.</li>\n<li>Ela também desenvolveu uma obsessão com a localização da Coroa Cobra. É possível que ela tenha os mesmos planos que nós.</li>\n</ul>\n<p>Minha recomendação é que Tyranissh seja tratada como um elemento hostil. Ela é útil demais como um elo para o passado para ser eliminada por completo, mas não podemos confiar de forma alguma na cooperação dela. Meu temor é que ela se torne uma ameaça tão grave aos nossos planos quanto Sashannal.</p>\n<p>Gonçalves</p>"
+     }
     }
    ],
    "guardado": [],

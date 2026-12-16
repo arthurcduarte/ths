@@ -257,6 +257,28 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .emjogo li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
 .emjogo li u { text-transform:uppercase; text-decoration-thickness:var(--fio); text-underline-offset:2px; }
 .item .link { margin-top:12px; font-size:12px; }
+/* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
+   Mesma peça no Caderno (5_Wiki/_layout/estilo.css): mudar nos dois. */
+.doc-abas { display:grid; grid-template-columns:1fr 1fr; gap:7.7px; }
+.doc-abas button { height:38px; border:var(--fio) solid var(--sangue); border-radius:0; background:none; color:var(--sangue); font-family:var(--f-maquina); font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; padding:0 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+.doc-abas button .seta { stroke:currentColor; transform:rotate(-90deg); transition:transform .18s; }
+.doc-abas button[aria-expanded=true] { background:var(--sangue); color:var(--papel); }
+.doc-abas button[aria-expanded=true] .seta { transform:none; }
+.doc-gaveta { border:var(--fio) solid var(--sangue); margin-top:7.7px; padding:4px 12px; color:var(--tinta); font-family:var(--f-maquina); }
+.doc-gaveta[hidden] { display:none; }
+.doc-gaveta dl { margin:0; }
+.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); padding-top:9px; }
+.doc-gaveta dd { margin:0; font-size:12px; line-height:1.4; padding:1px 0 10px; }
+.doc-gaveta dd + dt { background:var(--pt) 0 0/4px 2px repeat-x; }
+.doc-texto { padding:14px 12px 4px; font-size:12px; line-height:1.5; }
+.doc-texto p { margin:0 0 10px; }
+.doc-texto ul { margin:0 0 10px; padding:0; list-style:none; }
+.doc-texto li { border:0; padding:0 0 0 15px; margin-bottom:8px; position:relative; }
+.doc-texto li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
+.doc-texto hr { border:0; height:2px; margin:14px 0; background:var(--pt) 0 0/4px 2px repeat-x; }
+.doc-texto blockquote { margin:0 0 10px; padding-left:12px; border-left:var(--fio) solid var(--sangue); font-style:italic; }
+.doc-papel { display:block; width:100%; margin:16px 0 0; padding:0; border:0; background:none; cursor:zoom-in; }
+.item .dentro .doc-papel img { display:block; width:100%; height:auto; border-radius:0; margin:0; filter:drop-shadow(0 2px 5px rgba(60,40,10,.4)); }
 .local { font-style:italic; font-size:12px; color:var(--tinta-clara); opacity:.85; margin:0 0 -6px; }
 .vazio { border:var(--fio) dashed #4a3d29; border-radius:3px; padding:18px; color:var(--tinta-clara); opacity:.75; font-size:12px; }
 /* Cards (feitiços, criaturas, regras): fechados, abrem com toque. Texto em markdown curto (ver md()) */
@@ -327,7 +349,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=6abf2f62"></script>
+<script src="dados.js?v=4acea8db"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
    O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, talento ligado) fica só neste
@@ -445,6 +467,7 @@ function ficha() {
     '<div class="dois"><span class="rot">Fim de sessão</span><span class="rot">Reset</span><button data-a="copia">Copiar resumo para o Mestre</button><button data-a="restaura">Valores do último registro</button></div></section>';
 }
 function itemInv(it) {
+  if (it.doc) return documento(it);
   const tem = it.descricao || it.img || (it.em_jogo && it.em_jogo.length) || it.link;
   const cab = '<b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + (it.qtd != null ? '<span class="q"><i></i><b class="num">' + dd(it.qtd) + '</b></span>' : '');
   if (!tem) return '<div class="item papel"><div class="cab">' + cab + '</div></div>';
@@ -453,6 +476,15 @@ function itemInv(it) {
     (it.img ? '<img decoding="async" src="' + it.img + '" alt="">' : '') + (it.descricao ? '<p class="desc">' + esc(it.descricao) + '</p>' : '') +
     (it.em_jogo && it.em_jogo.length ? '<div class="emjogo pontilhado"><h3>Em jogo</h3><ul>' + it.em_jogo.map(linha).join('') + '</ul></div>' : '') +
     (it.link ? '<p class="link"><a href="' + it.link + '">Abrir o Caderno de Campo →</a></p>' : '') + '</div></details>';
+}
+/* Documento com papel: fechado é um item como os outros; aberto mostra as duas gavetas e o papel, igual ao Caderno. */
+function documento(it) {
+  const d = it.doc, aba = (n, r) => '<button type="button" data-g="' + n + '" aria-expanded="false">' + esc(r) + SETA + '</button>';
+  return '<details class="item papel"><summary><b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + SETA + '</summary><div class="dentro doc">' +
+    '<div class="doc-abas">' + aba(0, 'Registro') + aba(1, d.rotulo) + '</div>' +
+    '<div class="doc-gaveta" hidden><dl>' + d.registro.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl></div>' +
+    '<div class="doc-gaveta doc-texto" hidden>' + d.texto + '</div>' +
+    '<button type="button" class="doc-papel" data-z="abre" data-src="' + d.grande + '" data-alt="' + esc(it.nome) + '" aria-label="Ampliar: ' + esc(it.nome) + '"><img decoding="async" src="' + d.img + '" alt="' + esc(it.nome) + '"></button></div></details>';
 }
 function inventario() {
   const gu = (pj.guardado || []).filter(g => g.itens.length);
@@ -530,13 +562,13 @@ function resumo() {
   return l.join('\n');
 }
 
-/* Foto do grupo: abre por cima, dois dedos ampliam, um dedo arrasta, dois toques alternam */
+/* Foto do grupo e papéis do inventário: abre por cima, dois dedos ampliam, um dedo arrasta, dois toques alternam */
 const Z = document.getElementById('zoom'), ZI = document.getElementById('zoom-img');
 let zs = 1, zx = 0, zy = 0; const dedos = new Map(); let pinca = null, ultimoToque = 0;
 const zAplica = () => { ZI.style.transform = 'translate(' + zx + 'px,' + zy + 'px) scale(' + zs + ')'; };
 const zLimita = () => { zs = Math.min(6, Math.max(1, zs)); if (zs === 1) { zx = zy = 0; return; } const mx = Z.clientWidth * (zs - 1) / 2, my = Z.clientHeight * (zs - 1) / 2; zx = Math.max(-mx, Math.min(mx, zx)); zy = Math.max(-my, Math.min(my, zy)); };
 const zEm = (ns, cx, cy) => { const px = cx - Z.clientWidth / 2, py = cy - Z.clientHeight / 2; zx = px - (px - zx) * ns / zs; zy = py - (py - zy) * ns / zs; zs = ns; zLimita(); zAplica(); };
-function zAbre() { ZI.src = D.foto; zs = 1; zx = zy = 0; zAplica(); Z.hidden = false; document.body.style.overflow = 'hidden'; }
+function zAbre(src, alt) { ZI.removeAttribute('src'); ZI.alt = alt || 'Foto do grupo'; ZI.src = src || D.foto; zs = 1; zx = zy = 0; zAplica(); Z.hidden = false; document.body.style.overflow = 'hidden'; }
 function zFecha() { Z.hidden = true; document.body.style.overflow = ''; dedos.clear(); pinca = null; }
 Z.addEventListener('pointerdown', ev => { if (ev.target.closest('.fechar')) return; Z.setPointerCapture(ev.pointerId); dedos.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
   if (dedos.size === 2) { const [a, b] = [...dedos.values()]; pinca = { d: Math.hypot(a.x - b.x, a.y - b.y), s: zs }; } });
@@ -553,7 +585,8 @@ const POP = document.getElementById('pop');
 POP.addEventListener('click', ev => { if (ev.target === POP || ev.target.closest('[data-p=fecha]')) POP.hidden = true; });
 addEventListener('keydown', ev => { if (ev.key === 'Escape') POP.hidden = true; });
 document.addEventListener('click', ev => {
-  const z = ev.target.closest('[data-z]'); if (z) { z.dataset.z === 'abre' ? zAbre() : zFecha(); return; }
+  const z = ev.target.closest('[data-z]'); if (z) { z.dataset.z === 'abre' ? zAbre(z.dataset.src, z.dataset.alt) : zFecha(); return; }
+  const g = ev.target.closest('[data-g]'); if (g) { const abre = g.getAttribute('aria-expanded') !== 'true', cx = g.closest('.doc'), gs = cx.querySelectorAll('.doc-gaveta'); cx.querySelectorAll('[data-g]').forEach((o, i) => { const on = o === g && abre; o.setAttribute('aria-expanded', on); gs[i].hidden = !on; }); return; }
   const b = ev.target.closest('[data-a]'); if (!b || !pj) return;
   const a = b.dataset.a;
   if (a === 'cond') { const c = pj.ficha.condicoes[+b.dataset.i]; POP.innerHTML = '<div class="caixa-pop rosa" role="dialog" aria-modal="true"><button class="fechar-pop" data-p="fecha">Fechar ×</button><span class="rot">Condição</span><h2>' + esc(c.nome) + '</h2><p>' + esc(c.nota || '') + '</p></div>'; POP.hidden = false; return; }
