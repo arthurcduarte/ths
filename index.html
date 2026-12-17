@@ -256,7 +256,8 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .emjogo li { font-size:12px; line-height:1.5; padding-left:15px; position:relative; }
 .emjogo li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
 .emjogo li u { text-transform:uppercase; text-decoration-thickness:var(--fio); text-underline-offset:2px; }
-.item .link { margin-top:12px; font-size:12px; }
+.emjogo + .doc { margin-top:12px; }
+.doc-texto h3 { margin:0 0 10px; font-weight:700; font-size:10.7px; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); }
 /* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
    Mesma peça no Caderno (5_Wiki/_layout/estilo.css): mudar nos dois. */
 .doc-abas { display:grid; grid-template-columns:1fr 1fr; gap:7.7px; }
@@ -349,7 +350,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=4acea8db"></script>
+<script src="dados.js?v=bea9e782"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
    O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, talento ligado) fica só neste
@@ -467,24 +468,22 @@ function ficha() {
     '<div class="dois"><span class="rot">Fim de sessão</span><span class="rot">Reset</span><button data-a="copia">Copiar resumo para o Mestre</button><button data-a="restaura">Valores do último registro</button></div></section>';
 }
 function itemInv(it) {
-  if (it.doc) return documento(it);
-  const tem = it.descricao || it.img || (it.em_jogo && it.em_jogo.length) || it.link;
+  const tem = it.descricao || it.img || (it.em_jogo && it.em_jogo.length) || it.doc;
   const cab = '<b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + (it.qtd != null ? '<span class="q"><i></i><b class="num">' + dd(it.qtd) + '</b></span>' : '');
   if (!tem) return '<div class="item papel"><div class="cab">' + cab + '</div></div>';
   const linha = x => { const m = x.match(/^([^:]{1,24}):\s*(.*)$/); return '<li>' + (m ? '<u>' + esc(m[1]) + ':</u> ' + esc(m[2]) : esc(x)) + '</li>'; };
   return '<details class="item papel"><summary>' + cab + SETA + '</summary><div class="dentro">' +
     (it.img ? '<img decoding="async" src="' + it.img + '" alt="">' : '') + (it.descricao ? '<p class="desc">' + esc(it.descricao) + '</p>' : '') +
     (it.em_jogo && it.em_jogo.length ? '<div class="emjogo pontilhado"><h3>Em jogo</h3><ul>' + it.em_jogo.map(linha).join('') + '</ul></div>' : '') +
-    (it.link ? '<p class="link"><a href="' + it.link + '">Abrir o Caderno de Campo →</a></p>' : '') + '</div></details>';
+    (it.doc ? gavetas(it.doc, it.nome) : '') + '</div></details>';
 }
-/* Documento com papel: fechado é um item como os outros; aberto mostra as duas gavetas e o papel, igual ao Caderno. */
-function documento(it) {
-  const d = it.doc, aba = (n, r) => '<button type="button" data-g="' + n + '" aria-expanded="false">' + esc(r) + SETA + '</button>';
-  return '<details class="item papel"><summary><b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + SETA + '</summary><div class="dentro doc">' +
-    '<div class="doc-abas">' + aba(0, 'Registro') + aba(1, d.rotulo) + '</div>' +
+/* Documento do Caderno dentro do item: gavetas de registro e texto e, quando há, o papel inteiro embaixo. */
+function gavetas(d, nome) {
+  const aba = (n, r) => '<button type="button" data-g="' + n + '" aria-expanded="false">' + esc(r) + SETA + '</button>';
+  return '<div class="doc"><div class="doc-abas">' + aba(0, 'Registro') + aba(1, d.rotulo) + '</div>' +
     '<div class="doc-gaveta" hidden><dl>' + d.registro.map(r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>').join('') + '</dl></div>' +
-    '<div class="doc-gaveta doc-texto" hidden>' + d.texto + '</div>' +
-    '<button type="button" class="doc-papel" data-z="abre" data-src="' + d.grande + '" data-alt="' + esc(it.nome) + '" aria-label="Ampliar: ' + esc(it.nome) + '"><img decoding="async" src="' + d.img + '" alt="' + esc(it.nome) + '"></button></div></details>';
+    '<div class="doc-gaveta doc-texto" hidden>' + (d.titulo ? '<h3>' + esc(d.titulo) + '</h3>' : '') + d.texto + '</div>' +
+    (d.img ? '<button type="button" class="doc-papel" data-z="abre" data-src="' + d.grande + '" data-alt="' + esc(nome) + '" aria-label="Ampliar: ' + esc(nome) + '"><img decoding="async" src="' + d.img + '" alt="' + esc(nome) + '"></button>' : '') + '</div>';
 }
 function inventario() {
   const gu = (pj.guardado || []).filter(g => g.itens.length);

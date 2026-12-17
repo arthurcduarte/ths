@@ -522,6 +522,7 @@ window.DADOS = {
        ]
       ],
       "rotulo": "Transcrição",
+      "titulo": null,
       "texto": "<p><em>Carta do escritório da Caduceus em Santos, com anotações à mão atribuídas ao Dr. Gonçalves. Transcrição fiel ao original.</em></p>\n<hr />\n<p class=\"timbre\"><b>Papel timbrado:</b> CADUCEUS · MCMXII<br>\nFundação Caduceus<br>\nDepartamento de Logística e Apoio Regional · Setor América Latina<br>\nRua Elzébio Queiroz, 67 · Santos, SP · Brasil</p>\n\n<p>Dr. Sérgio Cerqueira. Chefe de Estação\nEscritório de Campo</p>\n<p>Atualização da Missão: Ilha da Queimada Grande.</p>\n<p>A pesquisa do Dr. Gonçalves se mostrou correta. Após seguirmos as suas sugestões, a equipe de campo na Ilha da Queimada Grande conseguiu estabilizar o portal. Infelizmente, eles foram incapazes de confirmar se o ponto de saída está localizado em Mu e tiveram que fechar a passagem pelo futuro próximo.</p>\n<p>O que nossa equipe de pesquisa não conseguiu determinar foi se o portal, ou seu ponto de saída, está sendo protegido. Pouco depois de abri-lo, a equipe de campo foi atacada por uma grande criatura reptiliana <em>(trecho sublinhado à mão)</em> não identificada. Esta criatura se mostrou não só violenta, mas também capaz de realizar algum ato de feitiçaria que resultou na morte de praticamente todos os nossos homens. Os corpos foram despedaçados, na maioria dos casos até o ponto de ficarem irreconhecíveis.</p>\n<p>Desde então, repomos a equipe de campo, e desejamos seguir com cuidado. Você é capaz de oferecer qualquer conselho sobre a natureza dessa entidade e como ela pode ser neutralizada?</p>\n<p>Dr. Cerqueira</p>\n<p>Santos, 27 de Fevereiro de 1933.</p>\n<hr />\n<p><strong>Anotação à mão, no pé da carta:</strong></p>\n<blockquote>\n<p>Isso soa como um velho inimigo, ainda guardando rancor pelos ancestrais de nosso mestre terem se utilizado do deus deles. Esperávamos que eles tivessem abandonado Yaddith-Gho nos milênios desde o desaparecimento de Mu, mas aparentemente eles são persistentes.</p>\n<p>Pode ser que a natureza deles seja reptiliana o bastante para que a Coroa Cobra forneça um meio de controlá-los ou neutralizá-los. As atividades do subsolo do Edifício seguem, mas acredito cada vez mais que os esforços de busca em Calcutá devam ser intensificados, pois pesquisas recentes apoiam nossa conjectura de que essa é a localização mais provável da coroa.</p>\n</blockquote>"
      }
     }
@@ -935,14 +936,32 @@ window.DADOS = {
     {
      "slug": "evangelho-de-yig",
      "nome": "Evangelho de Yig",
-     "descricao": "Tomo grande, encadernado em couro. Já foi uma Bíblia comum. As margens estão tomadas por notas e desenhos à mão, com passagens alteradas, riscadas e reescritas. Era o livro que o Reverendo Kornfield lia nos cultos de Bingham. O texto está no Caderno de Campo.",
+     "descricao": "Tomo grande, encadernado em couro. Já foi uma Bíblia comum. As margens estão tomadas por notas e desenhos à mão, com passagens alteradas, riscadas e reescritas. Era o livro que o Reverendo Kornfield lia nos cultos de Bingham.",
      "em_jogo": [
       "Feitiços: Contactar Yig, Palavras de Poder"
      ],
      "texto": null,
      "tipo": "Tomo",
      "img": "img/evangelho-de-yig.webp?v=f1f45388",
-     "link": "caderno/"
+     "doc": {
+      "registro": [
+       [
+        "Data",
+        "1933"
+       ],
+       [
+        "Encontrado por",
+        "Frei Raul, junto ao corpo do Reverendo Kornfield"
+       ],
+       [
+        "Situação",
+        "com o grupo. Já foram lidos"
+       ]
+      ],
+      "rotulo": "Leitura",
+      "titulo": "O que os papéis contam",
+      "texto": "<p><em>Dois volumes do reverendo Kornfield, achados no templo de Yig, no deserto. Abaixo, o que o grupo entendeu da leitura.</em></p>\n<hr />\n<p><strong>O Evangelho de Yig.</strong> Um tomo grande, encadernado em couro. Já foi uma Bíblia comum. Agora as margens estão tomadas por notas e desenhos à mão, algumas passagens foram alteradas e outras riscadas e reescritas por cima.</p>\n<p>Era o livro que o Kornfield lia nos cultos de Bingham. Nele, quando se fala de Deus, se fala de Yig. Jesus é um filho de Yig. No Jardim do Éden, Deus aparece a Adão e Eva na forma de uma serpente, para lhes dar a sabedoria de que precisavam antes de sair pelo mundo.</p>\n<p><strong>O diário.</strong> Conta como tudo começou.</p>\n<p>O Kornfield era um pastor comum, de uma igreja batista de cidade pequena. Decidiu vagar pelo deserto durante quarenta dias e quarenta noites, como Jesus, sem levar comida nem água, confiando que a fé o sustentaria. Queria ficar mais perto de Deus.</p>\n<p>Morreu no meio do deserto. Caído no chão seco, suas últimas palavras mal moveram a poeira dos lábios. Mas Yig as ouviu.</p>\n<p>As serpentes levaram o corpo até uma caverna, um templo de Yig, e o deitaram sobre uma laje de pedra. Yig deu a ele um corpo novo, igual ao antigo, e o Kornfield voltou para Bingham. Passou a manusear cobras sem ser picado e a curar os doentes pondo as mãos sobre eles, em nome de Yig. Quem ele curava voltava marcado por algum traço de serpente.</p>\n<hr />\n<p><strong>O que o grupo sabe sobre estes papéis</strong></p>\n<ul>\n<li>O Evangelho contém dois feitiços: Contactar Yig e Palavras de Poder. Ainda não foram estudados.</li>\n<li>Pelo que o grupo entendeu, a escolha foi quase um acaso: Yig ouviu as últimas palavras de um homem morrendo no deserto.</li>\n<li>O corpo original do Kornfield estava no templo, intacto. Enquanto ele existisse, outro Kornfield brotaria dele a cada morte. O grupo queimou o corpo.</li>\n<li>O Zapata levou a cabeça e a entregou à Caduceus.</li>\n</ul>"
+     }
     },
     {
      "slug": "livros-de-estudo-do-raul",
@@ -2087,14 +2106,32 @@ window.DADOS = {
       {
        "slug": "anais-de-mu",
        "nome": "Anais de Mu",
-       "descricao": "Pergaminhos frágeis, escritos em naacal, que contam a história de Mu e da ascensão da humanidade. O texto está no Caderno de Campo.",
+       "descricao": "Pergaminhos frágeis, escritos em naacal, que contam a história de Mu e da ascensão da humanidade.",
        "em_jogo": [
         "Feitiços: Invocar e Vincular Prole Amorfa"
        ],
        "texto": null,
        "tipo": "Tomo",
        "img": "img/anais-de-mu.webp?v=b2edc706",
-       "link": "caderno/"
+       "doc": {
+        "registro": [
+         [
+          "Data",
+          "de antes da história humana"
+         ],
+         [
+          "Encontrado por",
+          "o grupo, na tumba da Tyranissh, no templo da Bolívia"
+         ],
+         [
+          "Situação",
+          "com o Ahmet. Já foram lidos"
+         ]
+        ],
+        "rotulo": "Leitura",
+        "titulo": "O que os pergaminhos contam",
+        "texto": "<p><em>Pergaminhos frágeis, escritos em naacal, a língua de Mu. Estavam num baú de pedra fechado a vácuo, aos pés da múmia sonhadora, junto com vestes, o cetro, o chicote e uma caixa de coroa vazia. Abaixo, o que o grupo entendeu da leitura.</em></p>\n<hr />\n<p>Os pergaminhos contam a história de Mu e da chegada da humanidade, a quem chamam de \"raça usurpadora\", às terras de Valúsia.</p>\n<p>O povo serpente nunca concordou sobre o que fazer com os humanos. Uma parte viu futuro na convivência e chegou a misturar o próprio sangue ao deles. Esse grupo ergueu um templo sobre um vulcão morto e usou o poder guardado na cratera para mover suas máquinas de transformação.</p>\n<p>O resto do povo serpente via os humanos como uma praga a ser eliminada, e temia que a mistura sujasse a pureza da linhagem. A disputa fez crescer os extremistas e terminou em guerra civil.</p>\n<p>Os pergaminhos falam também de um ataque à Cidadela de Mu, vindo de uma raça de fora deste mundo. O ataque rasgou a realidade e separou Mu do resto da Terra. Muitas pessoas-serpente ficaram do lado de cá, sem caminho de volta, condenadas a viver entre os humanos.</p>\n<p>As últimas passagens falam do <strong>Escolhido</strong>: uma pessoa-serpente cujo destino é unir seu povo e levá-lo de volta à gloriosa Mu.</p>"
+       }
       },
       {
        "slug": "pergaminhos-do-avo",
@@ -2122,7 +2159,25 @@ window.DADOS = {
        "texto": null,
        "tipo": "Item",
        "img": "img/documentos-queimados-do-covil.webp?v=93dbe3e6",
-       "link": "caderno/"
+       "doc": {
+        "registro": [
+         [
+          "Data",
+          "sem data (achados no interlúdio de maio de 1933)"
+         ],
+         [
+          "Encontrado por",
+          "Zapata, no porão em Nova York onde achou o Héctor"
+         ],
+         [
+          "Situação",
+          "lidos. Muito queimados, só trechos legíveis"
+         ]
+        ],
+        "rotulo": "Transcrição",
+        "titulo": null,
+        "texto": "<p><em>Fragmentos que o Zapata levou do covil da Noite Interior. Quase tudo virou cinza. Estes são os trechos que deu para ler.</em></p>\n<hr />\n<blockquote>\n<p>\"A célula da Bolívia foi interceptada. Karnnassh foi eliminado.\"</p>\n<p>\"A sonhadora foi levada à Nova York por um grupo de humanos trabalhando para a instituição farmacêutica.\"</p>\n<p>\"Não tivemos informações sobre a coroa.\"</p>\n<p>\"Ataque à casa de campo. Há uma oportunidade. Guardas fracos.\"</p>\n<p>\"Esta raça é imunda, a cidade é um barril de pólvora. Os homens podem ser colocados uns contra os outros, é muito mais simples.\"</p>\n</blockquote>\n<hr />\n<p><strong>O que o grupo sabe sobre estes trechos</strong></p>\n<ul>\n<li>Karnnassh era o líder da célula da Noite Interior na Bolívia.</li>\n<li>\"A coroa\" é a Coroa Cobra, a mesma da carta em português.</li>\n</ul>"
+       }
       },
       {
        "slug": "estatueta-de-tsathoggua",
@@ -2748,6 +2803,7 @@ window.DADOS = {
        ]
       ],
       "rotulo": "Transcrição",
+      "titulo": null,
       "texto": "<p><em>Relatório datilografado do Dr. Victor Gonçalves, em papel timbrado da Caduceus. Transcrição fiel ao original.</em></p>\n<hr />\n<p class=\"timbre\"><b>Papel timbrado:</b> CADUCEUS · MCMXII</p>\n\n<p>Dr. Victor Gonçalves\n3 de maio de 1933</p>\n<p>Atualização sobre as atividades da Sonhadora</p>\n<p>Após termos conversado com os funcionários e agentes que interagiram com Tyranissh (frequentemente chamada de \"A Sonhadora\" por esses indivíduos), acreditamos ter descoberto alguns fatos preocupantes.</p>\n<ul>\n<li>A lealdade de Tyranissh não está com Yig ou Tsathoggua, mas com Ghatanothoa. Isso a torna um elemento imprevisível no conflito atual.</li>\n<li>Assim que soube do cisma entre nossa fé e os adoradores da abominação, ela se tornou abertamente hostil a ambos os lados. Tyranissh acredita que o seu povo \"perdeu o caminho\" e que é o papel dela \"corrigir os problemas que vocês criaram\".</li>\n<li>Ela tem apresentado um grau inquietante de interesse nas nossas experiências com tecnologia de hibridização. Na verdade, se suas alegações são confiáveis, ela pode até mesmo ter inventado esta tecnologia durante seus dias em Mu.</li>\n<li>Em conversas com alguns dos seus confidentes, Tyranissh expressou interesse em retornar a Mu e, em particular, à Cidadela. Junto com seu interesse na tecnologia de hibridização, isso me faz temer que ela tenha planos de fazer uso das instalações para mudar esse planeta em uma escala inimaginável.</li>\n<li>Ela também desenvolveu uma obsessão com a localização da Coroa Cobra. É possível que ela tenha os mesmos planos que nós.</li>\n</ul>\n<p>Minha recomendação é que Tyranissh seja tratada como um elemento hostil. Ela é útil demais como um elo para o passado para ser eliminada por completo, mas não podemos confiar de forma alguma na cooperação dela. Meu temor é que ela se torne uma ameaça tão grave aos nossos planos quanto Sashannal.</p>\n<p>Gonçalves</p>"
      }
     }

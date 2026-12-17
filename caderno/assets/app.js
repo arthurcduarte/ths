@@ -71,7 +71,7 @@
     var abre=b.getAttribute('aria-expanded')!=='true';
     abas.forEach(function(o){var on=o===b&&abre;o.setAttribute('aria-expanded',on);document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});
   });});
-  var papel=doc.querySelector('.doc-papel');
+  var papel=doc.querySelector('.doc-papel'); if(!papel)return;
   papel.addEventListener('click',function(){
     var Z=document.createElement('div'),s=1,x=0,y=0,dedos=new Map(),pinca=null,ultimo=0;
     Z.className='zoom';Z.setAttribute('role','dialog');Z.setAttribute('aria-modal','true');
