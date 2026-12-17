@@ -443,7 +443,8 @@ window.DADOS = {
      "nome": "Kit de primeiros socorros",
      "descricao": "Caixa de metal com cruz vermelha: gaze, ataduras, antisséptico, tesoura.",
      "em_jogo": [
-      "1 dado de bônus nos testes de Primeiros Socorros ou Medicina"
+      "1 dado de bônus nos testes de Primeiros Socorros ou Medicina",
+      "Uso: único. O kit se gasta ao ser usado"
      ],
      "texto": null,
      "tipo": "Equipamento",
@@ -474,8 +475,7 @@ window.DADOS = {
      ],
      "texto": null,
      "tipo": "Equipamento",
-     "img": "img/colete-a-prova-de-balas.webp?v=7f9f9c9b",
-     "qtd": 1
+     "img": "img/colete-a-prova-de-balas.webp?v=7f9f9c9b"
     },
     {
      "slug": "pistola-sinalizadora",
@@ -490,7 +490,6 @@ window.DADOS = {
      "texto": null,
      "tipo": "Equipamento",
      "img": "img/pistola-sinalizadora.webp?v=4574b01e",
-     "qtd": 1,
      "nota": "sem cartucho"
     },
     {
@@ -1491,7 +1490,8 @@ window.DADOS = {
      "nome": "Kit de primeiros socorros",
      "descricao": "Caixa de metal com cruz vermelha: gaze, ataduras, antisséptico, tesoura.",
      "em_jogo": [
-      "1 dado de bônus nos testes de Primeiros Socorros ou Medicina"
+      "1 dado de bônus nos testes de Primeiros Socorros ou Medicina",
+      "Uso: único. O kit se gasta ao ser usado"
      ],
      "texto": null,
      "tipo": "Equipamento",
@@ -2040,8 +2040,7 @@ window.DADOS = {
      ],
      "texto": null,
      "tipo": "Equipamento",
-     "img": "img/colete-a-prova-de-balas.webp?v=7f9f9c9b",
-     "qtd": 1
+     "img": "img/colete-a-prova-de-balas.webp?v=7f9f9c9b"
     },
     {
      "slug": "dinamite",
@@ -3291,7 +3290,8 @@ window.DADOS = {
      ],
      "texto": null,
      "tipo": "Equipamento",
-     "img": "img/tocha.webp?v=e8cdd2bb"
+     "img": "img/tocha.webp?v=e8cdd2bb",
+     "qtd": 1
     },
     {
      "slug": "viboras-aladas",
@@ -3355,8 +3355,8 @@ window.DADOS = {
       },
       {
        "slug": "esferas-de-transporte",
-       "nome": "Esferas de Transporte",
-       "descricao": "Esferas vítreas e seladas do povo serpente, que flutuam e cruzam o céu. Foi numa delas que o Zapata, o O'Donnel e o Raul fugiram da Islândia.",
+       "nome": "Esfera de Transporte",
+       "descricao": "Esfera vítrea e selada do povo serpente, que flutua e cruza o céu. Foi numa delas que o Zapata, o O'Donnel e o Raul fugiram da Islândia.",
        "em_jogo": [
         "Velocidade: até uns 200 km/h. Em perseguição, MOV 17.",
         "Lotação: uma pessoa, ou mais com TAM somado até 175 (o Zapata, o Raul e o O'Donnel, bem apertados).",
@@ -3366,8 +3366,7 @@ window.DADOS = {
        ],
        "texto": null,
        "tipo": "Item",
-       "img": "img/esferas-de-transporte.webp?v=f0137b9c",
-       "qtd": 1
+       "img": "img/esferas-de-transporte.webp?v=f0137b9c"
       }
      ]
     }

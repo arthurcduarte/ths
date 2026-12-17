@@ -257,6 +257,17 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .emjogo li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
 .emjogo li u { text-transform:uppercase; text-decoration-thickness:var(--fio); text-underline-offset:2px; }
 .emjogo + .doc { margin-top:12px; }
+/* Item que se gasta: linha Quantidade, com o botão Gastar 1. Desfazer só aparece depois de um gasto */
+.qtd { display:grid; grid-template-columns:1fr 46px 104px; border:var(--fio) solid var(--sangue); height:38px; }
+.emjogo + .qtd { margin-top:12px; }
+.qtd > div { display:flex; align-items:stretch; justify-content:space-between; }
+.qtd > div .rot { display:flex; align-items:center; padding-left:10px; }
+.qtd .desf { padding-right:10px; text-decoration:underline; text-decoration-thickness:var(--fio); text-underline-offset:3px; }
+.qtd:not(.mexido) .desf { display:none; }
+.qtd > b { display:grid; place-items:center; font-family:var(--f-titulo); font-weight:400; font-size:24px; line-height:1; border:solid var(--sangue); border-width:0 var(--fio); }
+.qtd .gasta { font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; color:var(--sangue); }
+.qtd .gasta:disabled { opacity:.45; cursor:default; }
+.item.zero > summary .nome-g, .item.zero > summary .q { opacity:.45; }
 .doc-texto h3 { margin:0 0 10px; font-weight:700; font-size:10.7px; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); }
 /* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
    Mesma peça no Caderno (5_Wiki/_layout/estilo.css): mudar nos dois. */
@@ -352,10 +363,10 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=f26fada1"></script>
+<script src="dados.js?v=a6913a80"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
-   O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, talento ligado) fica só neste
+   O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, quantidade de item, talento ligado) fica só neste
    aparelho (localStorage "ths-pj:<pj>"). Nada é enviado a lugar nenhum. A ficha oficial é o ficha.yaml. */
 const D = window.DADOS, mesa = document.getElementById('mesa');
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -378,6 +389,9 @@ function carrega() {
 function salva() { try { localStorage.setItem(chave(), JSON.stringify(E)); } catch (_) {} }
 const atual = k => E[k] !== undefined ? E[k] : (k === 'arm' ? pj.ficha.armadura.valor : typeof pj.ficha[k] === 'object' ? pj.ficha[k].atual : pj.ficha[k]);
 const gasto = (a, i) => E.mun[i] != null ? E.mun[i] : (a.carregada != null ? a.municao - a.carregada : 0);
+
+/* Quantidade de item da bolsa: guarda [atual, a da ficha]. Se a ficha mudar de número, vale a ficha. */
+const quant = it => { const q = it.slug && E.qtd && E.qtd[it.slug]; return q && q[1] === it.qtd ? Math.min(q[0], it.qtd) : it.qtd; };
 
 function topo(volta, onde) {
   return '<nav class="topo"><a class="voltar" href="' + volta + '"><i><svg viewBox="0 0 8 6"><path d="M8 3H.6M3 .5.6 3 3 5.5"/></svg></i><b>Voltar</b></a><span class="onde">' + esc(onde) + '</span></nav>';
@@ -469,14 +483,16 @@ function ficha() {
     '<section class="aviso-fim rosa"><span class="titulo">Atenção!</span><i class="ponto" style="display:block"></i><p>O que você muda aqui fica só neste aparelho.<br>No fim da sessão, mande o resumo para o Mestre.</p>' +
     '<div class="dois"><span class="rot">Fim de sessão</span><span class="rot">Reset</span><button data-a="copia">Copiar resumo para o Mestre</button><button data-a="restaura">Valores do último registro</button></div></section>';
 }
-function itemInv(it) {
-  const tem = it.descricao || it.img || (it.em_jogo && it.em_jogo.length) || it.doc;
-  const cab = '<b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + (it.qtd != null ? '<span class="q"><i></i><b class="num">' + dd(it.qtd) + '</b></span>' : '');
+function itemInv(it, naBolsa) {
+  const n = naBolsa ? quant(it) : it.qtd, conta = naBolsa && it.slug && it.qtd != null;
+  const tem = it.descricao || it.img || (it.em_jogo && it.em_jogo.length) || it.doc || conta;
+  const cab = '<b class="nome-g">' + esc(it.nome) + (it.nota ? ' <small>· ' + esc(it.nota) + '</small>' : '') + '</b>' + (it.qtd != null ? '<span class="q"><i></i><b class="num">' + dd(n) + '</b></span>' : '');
   if (!tem) return '<div class="item papel"><div class="cab">' + cab + '</div></div>';
   const linha = x => { const m = x.match(/^([^:]{1,24}):\s*(.*)$/); return '<li>' + (m ? '<u>' + esc(m[1]) + ':</u> ' + esc(m[2]) : esc(x)) + '</li>'; };
-  return '<details class="item papel"><summary>' + cab + SETA + '</summary><div class="dentro">' +
+  return '<details class="item papel' + (conta && !n ? ' zero' : '') + '"><summary>' + cab + SETA + '</summary><div class="dentro">' +
     (it.img ? '<img decoding="async" src="' + it.img + '" alt="">' : '') + (it.descricao ? '<p class="desc">' + esc(it.descricao) + '</p>' : '') +
     (it.em_jogo && it.em_jogo.length ? '<div class="emjogo pontilhado"><h3>Em jogo</h3><ul>' + it.em_jogo.map(linha).join('') + '</ul></div>' : '') +
+    (conta ? '<div class="qtd' + (n < it.qtd ? ' mexido' : '') + '"><div><span class="rot">Quantidade</span><button class="rot desf" data-a="qtd" data-s="' + it.slug + '" data-v="1">desfazer</button></div><b class="num">' + dd(n) + '</b><button class="gasta" data-a="qtd" data-s="' + it.slug + '" data-v="-1"' + (n ? '' : ' disabled') + '>Gastar 1</button></div>' : '') +
     (it.doc ? gavetas(it.doc, it.nome) : '') + '</div></details>';
 }
 /* Documento do Caderno dentro do item: gavetas de registro e texto e, quando há, o papel inteiro embaixo. */
@@ -490,8 +506,8 @@ function gavetas(d, nome) {
 function inventario() {
   const gu = (pj.guardado || []).filter(g => g.itens.length);
   mesa.innerHTML = topo('#/' + pj.slug, pj.nome) + '<h1 class="pagina">Inventário</h1>' +
-    '<p class="rotulo">Na bolsa</p>' + (pj.inventario.length ? pj.inventario.map(itemInv).join('') : '<p class="vazio">Nada na bolsa.</p>') +
-    '<p class="rotulo">Guardado</p>' + (gu.length ? gu.map(g => (g.local ? '<p class="local">' + esc(g.local) + '</p>' : '') + g.itens.map(itemInv).join('')).join('') : '<p class="vazio">Nada guardado.</p>');
+    '<p class="rotulo">Na bolsa</p>' + (pj.inventario.length ? pj.inventario.map(it => itemInv(it, 1)).join('') : '<p class="vazio">Nada na bolsa.</p>') +
+    '<p class="rotulo">Guardado</p>' + (gu.length ? gu.map(g => (g.local ? '<p class="local">' + esc(g.local) + '</p>' : '') + g.itens.map(it => itemInv(it)).join('')).join('') : '<p class="vazio">Nada guardado.</p>');
 }
 // Markdown curto dos cards (seção "## Texto"): ### título · #### subtítulo · - lista · 1. passo numerado · **negrito** · *linha em itálico* · !! fecho
 function md(t) {
@@ -560,6 +576,8 @@ function resumo() {
   f.armas.forEach((a, i) => { if (a.municao) l.push(a.nome + ': ' + (a.municao - gasto(a, i)) + '/' + a.municao + ' balas'); });
   const off = f.talentos.filter((t, i) => E.off[i]).map(t => t.nome); if (off.length) l.push('Talentos desligados: ' + off.join(', '));
   const marc = f.pericias.filter(p => E.marc[p[0]]).map(p => p[0]); l.push('Perícias marcadas: ' + (marc.length ? marc.join(', ') : 'nenhuma'));
+  const mud = pj.inventario.filter(it => it.qtd != null && quant(it) !== it.qtd).map(it => it.nome + ' ' + (it.qtd - quant(it)) + ' (sobrou ' + quant(it) + ')');
+  l.push('Itens gastos: ' + (mud.length ? mud.join(', ') : 'nenhum'));
   return l.join('\n');
 }
 
@@ -596,6 +614,12 @@ document.addEventListener('click', ev => {
     const i = +b.dataset.i, at = pj.ficha.armas[i];
     if (a === 'recarga') E.mun[i] = 0; else { const cheias = at.municao - gasto(at, i); E.mun[i] = at.municao - (+b.dataset.n < cheias ? cheias - 1 : cheias + 1); }
     const g = gasto(at, i); b.closest('.balas').querySelectorAll('button[data-a=bala]').forEach((x, n) => x.classList.toggle('x', n < at.municao - g));
+  }
+  else if (a === 'qtd') {
+    const it = pj.inventario.find(x => x.slug === b.dataset.s), n = Math.min(it.qtd, Math.max(0, quant(it) + (+b.dataset.v))), cx = b.closest('.item');
+    E.qtd = E.qtd || {}; E.qtd[it.slug] = [n, it.qtd];
+    cx.querySelectorAll('.q b, .qtd > b').forEach(x => { x.textContent = dd(n); }); cx.classList.toggle('zero', !n);
+    cx.querySelector('.qtd').classList.toggle('mexido', n < it.qtd); cx.querySelector('.gasta').disabled = !n;
   }
   else if (a === 'marca') { const n = b.dataset.p; if (E.marc[n]) delete E.marc[n]; else E.marc[n] = 1; b.classList.toggle('x', !!E.marc[n]); }
   else if (a === 'talento') { const i = b.dataset.i; E.off[i] = !E.off[i]; b.closest('.tal').classList.toggle('off', !!E.off[i]); }
