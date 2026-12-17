@@ -1,251 +1,137 @@
-/* Caderno de Campo, 1933 — layout provisório.
-   Conceito: fichas de papel envelhecido sobre uma mesa escura de repartição.
-   Base: a skin "Papel" do painel de prospecção do Arthur.
-   Para mudar o visual, mexa só neste arquivo e em base.html. */
+/* Caderno de Campo, 1933. Segue o OS/DESIGN.md (redesenho de 16/12/2026), com a capa de fichário de sempre.
+   Vermelho é o impresso, preto é o que muda. Para mudar o visual, mexa só neste arquivo e em base.html. */
 :root {
-  --mesa: #110d09;           /* fundo: a mesa à noite */
-  --mesa-luz: #241d13;       /* luz da luminária no topo */
-  --papel: #e7dcc0;          /* ficha */
-  --papel-claro: #efe6cc;
-  --papel-escuro: #dccfaa;   /* aba / etiqueta */
-  --tinta: #231d11;          /* texto */
-  --tinta-suave: #54462d;    /* texto secundário */
-  --linha: #8a7448;          /* linhas de formulário */
-  --sangue: #8e2f21;         /* carimbo, acento */
-  --tinta-clara: #d9c8a2;    /* texto sobre a mesa */
-  --pasta: #d9b5a8;          /* divisória rosada das gavetas */
-  --pasta-claro: #e6c8bd;
-  --pasta-meio: #dfbeb2;
-  --f-maquina: 'Courier Prime', 'Courier New', Courier, monospace;
-  --f-titulo: 'Xanh Mono', 'Courier Prime', 'Courier New', monospace; /* condensada, serifada e mono */
-  --f-texto: 'Crimson Pro', Georgia, 'Times New Roman', serif;
-  color-scheme: dark;
+  --mesa:#110d09; --papel:#e7dcc0; --rosa:#d9b5a8; --sangue:#8e2f21; --tinta:#231d11; --tinta-clara:#d9c8a2;
+  --fio:1.33px;
+  --pt:radial-gradient(circle at 1px 1px, var(--sangue) .95px, transparent 1.2px);   /* ponto do pontilhado */
+  --f-maquina:'Courier Prime','Courier New',Courier,monospace;
+  --f-titulo:'Xanh Mono','Courier Prime','Courier New',monospace;
+  --ruido:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  --ler:14px;      /* texto longo do Caderno: exceção aos 12 px, decisão do Arthur */
+  color-scheme:dark;
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--mesa);
-  background-image: radial-gradient(120% 70% at 50% -10%, var(--mesa-luz) 0%, #150f0a 55%, #0a0705 100%);
-  background-attachment: fixed;
-  color: var(--tinta);
-  font-family: var(--f-maquina);
-  font-size: 16px;
-  line-height: 1.5;
-}
-.mesa {
-  max-width: 760px;
-  margin: 0 auto;
-  padding-block: 28px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex; flex-direction: column; gap: 28px;
-}
-a { color: var(--sangue); }
-a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px dashed var(--sangue); outline-offset: 3px; }
+@media (min-width:640px) { :root { --ler:15px; } }
+*, *::before, *::after { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--mesa); color:var(--tinta); font-family:var(--f-maquina); font-size:var(--ler); line-height:1.5; }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+h1, h2, h3, p, ul, dl, dd { margin:0; padding:0; }
+ul { list-style:none; }
+a { color:var(--sangue); text-decoration-thickness:var(--fio); text-underline-offset:3px; }
+summary { list-style:none; cursor:pointer; user-select:none; -webkit-user-select:none; }
+summary::-webkit-details-marker { display:none; }
+:focus-visible { outline:1px dashed var(--sangue); outline-offset:2px; }
+.mesa { max-width:720px; margin:0 auto; display:flex; flex-direction:column; gap:14px;
+  padding:max(13px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 40px max(14px, env(safe-area-inset-left)); }
+.seta { width:9px; height:10px; flex:none; stroke:currentColor; fill:none; stroke-width:var(--fio); transition:transform .18s; }
 
-/* ---------- Papel ---------- */
-.papel {
-  position: relative;
-  background-color: var(--papel);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 12% 16%, rgba(150,120,70,.12), transparent 40%),
-    radial-gradient(circle at 88% 84%, rgba(120,90,50,.13), transparent 44%),
-    linear-gradient(180deg, var(--papel-claro) 0%, #e3d5b1 100%);
-  background-size: 140px 140px, cover, cover, cover;
-  box-shadow: inset 0 0 46px rgba(120,90,50,.20), 0 4px 18px rgba(0,0,0,.6);
-  border-radius: 3px;
-}
+/* ---------- Superfície de papel: ruído, brilho no alto, sombra por dentro e por fora ---------- */
+.papel { background-color:var(--papel); background-image:var(--ruido), linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 55%, rgba(60,40,10,.10) 100%);
+  background-size:140px 140px, cover; box-shadow:inset 0 0 46px rgba(120,90,50,.18), 0 4px 18px rgba(0,0,0,.6); border-radius:3px; }
 
-/* ---------- Cabeçalho da capa ---------- */
-.capa { color: var(--tinta-clara); display: flex; flex-direction: column; gap: 14px; padding-top: 8px; position: relative; }
-.capa .sobre { text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #9a8a68; margin: 0; }
-.capa h1 { margin: 0; text-align: center; font-family: var(--f-titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 11vw, 60px); line-height: .95; letter-spacing: .14em; text-wrap: balance; }
-.capa .instrucao { margin: 8px 0 0; font-size: 14px; color: #a89670; font-style: italic; }
-.carimbo {
-  display: inline-block; align-self: flex-start;
-  font-family: var(--f-maquina); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--sangue); border: 2px solid var(--sangue); border-radius: 2px;
-  padding: 4px 10px; transform: rotate(-4deg); opacity: .85;
-}
-/* O carimbo fica no alto do título, cobrindo só a metade de cima, como se tivesse sido batido no papel. */
-.titulo-capa { position: relative; margin-top: 30px; }
-.capa .carimbo { position: absolute; z-index: 2; left: 0; top: -12px; }
+/* ---------- Barra do topo (a mesma do site dos jogadores) ---------- */
+.topo { display:flex; align-items:center; justify-content:space-between; color:var(--tinta-clara); border-bottom:var(--fio) solid var(--tinta-clara); padding:0 1px 7px; }
+.topo a { display:inline-flex; color:inherit; text-decoration:none; padding:10px; margin:-10px; }
+.topo i { width:11.2px; height:11.2px; border:var(--fio) solid currentColor; display:grid; place-items:center; }
+.topo svg { width:8px; height:6px; stroke:currentColor; fill:none; stroke-width:var(--fio); }
+.topo b { height:11.2px; border:var(--fio) solid currentColor; border-left:0; font-size:7.2px; letter-spacing:.2em; padding:0 7px 0 8px; line-height:10px; text-transform:uppercase; }
+.topo span { font-size:9.3px; line-height:1.2; letter-spacing:.2em; text-transform:uppercase; }
 
-/* ---------- Fichário (etiquetas) ---------- */
-.gaveta { display: flex; flex-direction: column; gap: 0; }
-.gaveta h2 { display: flex; align-items: flex-end; margin: 0 0 -10px; font-size: 13.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--sangue); }
-/* Divisória de pasta suspensa: aba à esquerda e a borda da pasta atrás das fichas. */
-.gaveta h2 span, .gaveta h2::after {
-  background-color: var(--pasta);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"), linear-gradient(180deg, var(--pasta-claro) 0%, var(--pasta) 100%);
-  background-size: 140px 140px, 100% 100%;
-  box-shadow: inset 0 1px 0 rgba(255,245,240,.45);
-}
-.gaveta h2 span { position: relative; padding: 12px 26px 32px; border-radius: 6px 6px 0 0; }
-/* Curva de concordância no canto de dentro, entre a aba e a borda da pasta. */
-.gaveta h2 span::after { content: ''; position: absolute; right: -6px; bottom: 30px; width: 6px; height: 6px;
-  background: radial-gradient(circle at 100% 0, transparent 5.5px, var(--pasta-meio) 6px); }
-.gaveta h2::after { content: ''; flex: 1; height: 30px; margin-left: -1px; border-radius: 0 8px 0 0;
-  /* mesmo trecho do degradê da aba (a borda ocupa a metade de baixo dela), para não marcar emenda */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.3 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"), linear-gradient(180deg, var(--pasta-meio) 0%, var(--pasta) 100%);
-  box-shadow: none; }
-.etiqueta {
-  margin-top: -6px; position: relative;
-  /* Ficha inteira num só papel: aba e espiada dividem o mesmo fundo contínuo. */
-  background-color: var(--papel-escuro);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.2 0 0 0 0 0.15 0 0 0 0 0.08 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, #e6dab9 0%, #d6c79f 100%);
-  background-size: 140px 140px, 100% 100%;
-  border-radius: 6px 6px 4px 4px;
-  box-shadow: 0 -2px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,250,235,.4);
-  transition: transform .18s ease;
-}
-.etiqueta:first-of-type { margin-top: 0; }
-.etiqueta:hover { transform: translateY(-3px); }
-.etiqueta[open] { transform: translateY(-8px); margin-bottom: 4px; box-shadow: 0 -2px 6px rgba(0,0,0,.35), 0 6px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,250,235,.4); }
-.etiqueta > summary {
-  list-style: none; cursor: pointer; user-select: none;
-  display: flex; align-items: baseline; gap: 14px;
-  padding: 14px 18px 18px;
-}
-.etiqueta > summary::-webkit-details-marker { display: none; }
-.etiqueta .num { font-size: 13px; color: var(--sangue); font-weight: 700; flex: none; font-variant-numeric: tabular-nums; }
-.etiqueta .tit { font-size: 17px; font-weight: 700; flex: 1; min-width: 0; }
-.etiqueta .seta { flex: none; color: var(--tinta-suave); transition: transform .18s ease; }
-.etiqueta[open] .seta { transform: rotate(90deg); }
-.espiada {
-  margin: -4px 18px 0; padding: 14px 0 18px;
-  /* 3/4 para o texto e o botão; o último quarto fica livre para uma imagem. */
-  display: grid; grid-template-columns: 3fr 1fr; gap: 14px;
-  border-top: 2px solid #5f4e2c;
-}
-.espiada .texto { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
-.espiada .lado { min-width: 0; display: flex; justify-content: flex-end; align-items: flex-start; }
-/* Foto da espiada (missoes/img/<slug>.png, moldura 800x1200 com o polaroid na parte de baixo).
-   Medida no mockup do Arthur: ~35% da largura da ficha (mín. 150px, máx. 240px),
-   começando 12px acima do traço, presa à direita e vazando ~10px pela borda e pelo pé da ficha. */
-.etiqueta { container-type: inline-size; }
-.espiada.com-foto { --foto-w: clamp(150px, 35.3cqw, 240px); position: relative; grid-template-columns: 1fr;
-  min-height: calc(var(--foto-w) * 1.5 - 22px); align-content: start; }
-.espiada.com-foto .texto { padding-right: calc(var(--foto-w) * .95 - 16px); }
-.espiada .foto { position: absolute; z-index: 1; top: -12px; right: -28px; width: var(--foto-w); height: auto;
-  pointer-events: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
-.espiada .mini { width: 100%; max-width: 96px; height: auto; border: 2px solid var(--linha); }
-/* Botões: só contorno, como o carimbo. */
-.botao {
-  display: inline-block; flex: none;
-  font-family: var(--f-maquina); font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--sangue); background: transparent; text-decoration: none;
-  padding: 7px 12px; border-radius: 2px; border: 2px solid var(--sangue); cursor: pointer;
-}
-.botao:hover { background: rgba(142,47,33,.08); }
+/* ---------- Capa ---------- */
+.capa { color:var(--tinta-clara); text-align:center; padding:16px 0 20px; }
+.capa small { display:block; font-size:7.3px; letter-spacing:.22em; text-transform:uppercase; }
+.titulo-capa { position:relative; margin-top:40px; }
+.capa h1 { font-family:var(--f-titulo); font-weight:400; font-size:clamp(48px, 13.4vw, 64px); line-height:.94; letter-spacing:.04em; text-transform:uppercase; color:var(--papel); }
+.carimbo { display:inline-block; align-self:flex-start; font-weight:700; font-size:10.7px; line-height:1.4; letter-spacing:.15em; text-transform:uppercase; color:var(--sangue);
+  border:2px solid var(--sangue); border-radius:2px; padding:4px 9px 3px; transform:rotate(-4deg); opacity:.9; }
+/* Batido no alto do título, cobrindo só a ponta das letras */
+.capa .carimbo { position:absolute; z-index:2; left:max(0px, calc(50% - 181px)); top:-15px; }
+
+/* ---------- Fichário: pasta rosa, etiquetas encavaladas ---------- */
+.gaveta { margin-top:8px; }
+.gaveta + .gaveta { margin-top:22px; }
+.gaveta h2 { display:flex; align-items:flex-end; margin-bottom:-10px; font-family:var(--f-titulo); font-weight:400; font-size:20px; line-height:1; letter-spacing:.133em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.8px var(--sangue); }
+.gaveta h2 span, .gaveta h2::after { background-color:var(--rosa); background-image:var(--ruido), linear-gradient(180deg, #e6c8bd 0%, var(--rosa) 100%); background-size:140px 140px, 100% 100%; }
+.gaveta h2 span { position:relative; padding:13px 24px 34px 18px; border-radius:6px 6px 0 0; box-shadow:inset 0 1px 0 rgba(255,245,240,.45); }
+/* Curva entre a aba e a borda da pasta */
+.gaveta h2 span::after { content:''; position:absolute; right:-6px; bottom:30px; width:6px; height:6px; background:radial-gradient(circle at 100% 0, transparent 5.5px, #dfbeb2 6px); }
+.gaveta h2::after { content:''; flex:1; height:30px; margin-left:-1px; border-radius:0 8px 0 0; background-image:var(--ruido), linear-gradient(180deg, #dfbeb2 0%, var(--rosa) 100%); }
+.etiqueta { position:relative; margin-top:-6px; container-type:inline-size; background-color:var(--papel);
+  background-image:var(--ruido), linear-gradient(180deg, rgba(255,255,255,.2) 0%, rgba(255,255,255,0) 45%, rgba(60,40,10,.16) 100%); background-size:140px 140px, 100% 100%;
+  border-radius:6px 6px 3px 3px; box-shadow:0 -2px 6px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,250,235,.5); transition:transform .18s; }
+.etiqueta:first-of-type { margin-top:0; }
+@media (hover:hover) { .etiqueta:not([open]):hover { transform:translateY(-3px); } }
+.etiqueta[open] { transform:translateY(-8px); margin-bottom:4px; box-shadow:0 -2px 6px rgba(0,0,0,.38), 0 6px 16px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,250,235,.5); }
+.etiqueta > summary { display:grid; grid-template-columns:46px 1fr auto; align-items:center; min-height:52px; padding:10px 14px 14px 0; }
+.etiqueta .num { align-self:stretch; display:grid; place-items:center; border-right:var(--fio) solid var(--sangue); color:var(--sangue); font-family:var(--f-titulo); font-size:20px; line-height:1; letter-spacing:-.02em; -webkit-text-stroke:.4px var(--sangue); }
+.etiqueta .num.doc { font-family:var(--f-maquina); font-size:10px; letter-spacing:.1em; text-transform:uppercase; -webkit-text-stroke:.35px var(--sangue); }
+.etiqueta .tit { padding:0 12px; font-size:15px; line-height:1.25; letter-spacing:.07em; text-transform:uppercase; }
+.etiqueta .seta { color:var(--sangue); transform:rotate(-90deg); }
+.etiqueta[open] > summary .seta { transform:none; }
+.espiada { margin:0 14px; padding:14px 0 18px; border-top:var(--fio) solid var(--sangue); }
+.espiada .texto { display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.espiada .manchete { font-size:13px; line-height:1.45; }
+/* Foto (missoes/img/<slug>.png, 800x1200, polaroid na parte de baixo): ~35% da ficha, começa acima do fio e vaza pela borda e pelo pé */
+.espiada.com-foto { --foto-w:clamp(150px, 35.3cqw, 240px); position:relative; min-height:calc(var(--foto-w) * 1.5 - 22px); }
+.espiada.com-foto .texto { padding-right:calc(var(--foto-w) * .95 - 16px); }
+.espiada .foto { position:absolute; z-index:1; top:-12px; right:-24px; width:var(--foto-w); height:auto; pointer-events:none; filter:drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
+
+/* ---------- Botões: fio sangue; aberto, cheio ---------- */
+.botao, .doc-abas button, .dossie > summary { height:38px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 10px; border:var(--fio) solid var(--sangue); color:var(--sangue);
+  font-weight:700; font-size:10.7px; line-height:1; letter-spacing:.15em; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
+.botao .seta, .doc-abas .seta, .dossie > summary .seta { transform:rotate(-90deg); }
+.doc-abas button[aria-expanded=true], .dossie[open] > summary { background:var(--sangue); color:var(--papel); }
+.doc-abas button[aria-expanded=true] .seta, .dossie[open] > summary .seta { transform:none; }
 
 /* ---------- Ficha ---------- */
-.voltar { color: var(--tinta-clara); text-decoration: none; font-size: 14px; letter-spacing: .06em; }
-.voltar:hover { color: #f0e2bf; }
-.ficha { padding: 26px 22px 28px; display: flex; flex-direction: column; gap: 18px; }
-@media (min-width: 640px) { .ficha { padding: 34px 40px 38px; } }
-.ficha header { display: flex; flex-direction: column; gap: 8px; border-bottom: 3px solid #5f4e2c; padding-bottom: 16px; }
-.ficha h1 { margin: 0; text-align: center; font-family: var(--f-titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 8.5vw, 42px); line-height: 1; letter-spacing: .04em; -webkit-text-stroke: .5px currentColor; /* a Xanh Mono só tem um peso: o contorno faz o papel de negrito leve */ text-wrap: balance; }
-.ficha .manchete { margin: 0; font-size: 14px; line-height: 1.45; color: var(--tinta-suave); font-style: italic; }
-.quadro { display: flex; flex-direction: column; gap: 22px; font-size: 16px; }
-/* Cada seção do quadro num box de linha fina, com respiro entre eles. */
-.bloco { border: 2px solid #5f4e2c; border-radius: 2px; padding: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
-/* Cabeçalho do box: faixa centralizada separada por um traço fino, como num formulário. */
-.ficha .bloco h3 { margin: 0; padding: 9px 16px 8px; border-bottom: 2px solid #5f4e2c; text-align: center; font-size: 15.5px; font-weight: 700; letter-spacing: .16em; -webkit-text-stroke: .3px currentColor; }
-.ficha .bloco > :not(h3) { padding-left: 16px; padding-right: 16px; }
-.quadro > p { margin: 0; font-size: 17px; }
-.ficha h3 {
-  margin: 8px 0 0; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sangue);
-}
-.ficha ul { margin: 0; padding: 0; list-style: none; }
-.ficha li { padding: 7px 0; border-bottom: 2px solid var(--linha); }
-.ficha li:last-child { border-bottom: 0; }
-.ficha li strong { font-weight: 700; }
-.quadro li { font-weight: 700; }
-.quadro li strong { color: var(--sangue); }
+.ficha { --lado:18px; padding:22px var(--lado) 24px; display:flex; flex-direction:column; gap:16px; }
+@media (min-width:640px) { .ficha { --lado:36px; padding-top:30px; padding-bottom:36px; } }
+.ficha header { display:flex; flex-direction:column; gap:8px; border-bottom:var(--fio) solid var(--sangue); padding-bottom:16px; }
+.ficha h1 { text-align:center; font-family:var(--f-titulo); font-weight:400; font-size:clamp(32px, 8.7vw, 42px); line-height:1.02; letter-spacing:.04em; text-transform:uppercase; -webkit-text-stroke:.8px var(--tinta); text-wrap:balance; }
+.ficha .manchete { margin-top:4px; text-align:center; font-weight:700; font-size:13px; line-height:1.4; text-wrap:balance; }
 
-/* Dossiê */
-.dossie { border-top: 2px solid var(--linha); padding-top: 18px; }
-.dossie > summary { list-style: none; cursor: pointer; display: inline-block; }
-.dossie > summary::-webkit-details-marker { display: none; }
-.dossie[open] > summary { margin-bottom: 8px; }
-.dossie .fechar { display: none; }
-.dossie[open] .abrir { display: none; }
-.dossie[open] .fechar { display: inline; }
-.dossie .corpo { font-family: var(--f-texto); font-size: 18px; line-height: 1.5; display: flex; flex-direction: column; gap: 22px; }
-.dossie .corpo h3 { font-family: var(--f-maquina); }
-.dossie .corpo p { margin: 0; }
-.dossie .corpo em { color: var(--tinta-suave); }
+/* Texto corrido: seções separadas por pontilhado de borda a borda, sem caixa dentro da ficha */
+.texto-longo > p, .texto-longo .bloco > p { margin-bottom:10px; }
+.texto-longo > :last-child, .bloco > :last-child { margin-bottom:0; }
+.bloco { margin:18px calc(var(--lado) * -1) 0; padding:16px var(--lado) 0; background:var(--pt) 0 0/4px 2px repeat-x; }
+.texto-longo > .bloco:first-child { margin-top:0; padding-top:0; background:none; }
+.texto-longo h3 { font-weight:700; font-size:14px; line-height:1.3; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); margin-bottom:10px; }
+.texto-longo li { position:relative; padding-left:15px; margin-bottom:9px; }
+.texto-longo li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
+.texto-longo li > strong:first-child { color:var(--sangue); }
 
-/* ---------- Documento ---------- */
-.registro { display: grid; grid-template-columns: max-content 1fr; gap: 0; margin: 0; font-size: 14px; }
-.registro dt, .registro dd { margin: 0; padding: 6px 0; border-bottom: 2px solid var(--linha); }
-.registro dt { padding-right: 14px; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
-.galeria { display: flex; flex-wrap: wrap; gap: 12px; }
-.galeria button { padding: 0; border: 2px solid var(--linha); background: none; cursor: zoom-in; line-height: 0; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-.galeria img { width: 120px; height: auto; }
-.transcricao { font-family: var(--f-texto); font-size: 18px; line-height: 1.5; display: flex; flex-direction: column; gap: 10px; }
-.transcricao p { margin: 0; }
-.transcricao .timbre { font-size: 14px; line-height: 1.35; font-style: italic; color: var(--tinta-suave); }
-.transcricao .timbre b { font-weight: 700; }
-.transcricao blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--linha); font-style: italic; }
-.transcricao hr { border: 0; border-top: 2px dashed var(--linha); width: 100%; margin: 6px 0; }
-.sem-imagem { font-size: 14px; color: var(--tinta-suave); font-style: italic; margin: 0; }
+/* Dossiê: gaveta no fim da ficha, fechada por padrão */
+.dossie[open] .abrir, .dossie:not([open]) .aberto { display:none; }
+.dossie .corpo { --lado:12px; border:var(--fio) solid var(--sangue); border-top:0; padding:14px var(--lado) 14px; }
+@media (min-width:640px) { .dossie .corpo { --lado:20px; } }
 
-/* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
+/* ---------- Documento: ilustração ou papel recortado, e duas gavetas (OS/DESIGN.md, "Documento") ----------
    Mesma peça no site dos jogadores (8_Ferramentas/jogadores/modelo.html): mudar nos dois. */
-.doc-abas { display:grid; grid-template-columns:1fr 1fr; gap:7.7px; }
-.doc-abas button { height:38px; border:1.33px solid var(--sangue); border-radius:0; background:none; color:var(--sangue); font-family:var(--f-maquina); font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; padding:0 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
-.doc-abas button .seta-doc { transform:rotate(-90deg); transition:transform .18s; }
-.doc-abas button[aria-expanded=true] { background:var(--sangue); color:var(--papel); }
-.doc-abas button[aria-expanded=true] .seta-doc { transform:none; }
-.seta-doc { width:9px; height:10px; flex:none; stroke:currentColor; fill:none; stroke-width:1.33; }
-.doc-gaveta { border:1.33px solid var(--sangue); margin-top:7.7px; padding:4px 12px; color:var(--tinta); font-family:var(--f-maquina); }
+/* Tudo grudado, como a tabela de identidade do personagem: as abas são a primeira linha e a gaveta é a continuação */
+.doc-abas { display:grid; grid-template-columns:1fr 1fr; border:var(--fio) solid var(--sangue); }
+.doc-abas button { border:0; }
+.doc-abas button + button { border-left:var(--fio) solid var(--sangue); }
+.doc-gaveta { border:var(--fio) solid var(--sangue); border-top:0; }
 .doc-gaveta[hidden] { display:none; }
-.doc-gaveta dl { margin:0; }
-.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); padding-top:9px; }
-.doc-gaveta dd { margin:0; font-size:13px; line-height:1.4; padding:1px 0 10px; }
-.doc-gaveta dd + dt { background:radial-gradient(circle at 1px 1px, var(--sangue) .95px, transparent 1.2px) 0 0/4px 2px repeat-x; }
-.doc-texto { padding:14px 12px 4px; font-size:13px; line-height:1.5; }
-.doc-texto p { margin:0 0 10px; }
-.doc-texto ul { margin:0 0 10px; padding:0; list-style:none; }
-.doc-texto li, .ficha .doc-texto li { border:0; padding:0 0 0 15px; margin-bottom:8px; position:relative; }
-.doc-texto li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
-.doc-texto hr { border:0; height:2px; margin:14px 0; background:radial-gradient(circle at 1px 1px, var(--sangue) .95px, transparent 1.2px) 0 0/4px 2px repeat-x; }
-.doc-texto blockquote { margin:0 0 10px; padding-left:12px; border-left:1.33px solid var(--sangue); font-style:italic; }
+.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); line-height:1.4; padding:6px 10px 0; }
+.doc-gaveta dd { line-height:1.4; padding:1px 10px 8px; }
+.doc-gaveta dd + dt { border-top:var(--fio) solid var(--sangue); }
+.doc-texto { padding:14px 12px; }
+.doc-texto h3 { font-size:10.7px; line-height:1.4; letter-spacing:.1em; }
+.doc-texto ul { margin-bottom:10px; }
+.doc-texto hr { border:0; height:2px; margin:14px 0; background:var(--pt) 0 0/4px 2px repeat-x; }
+.doc-texto blockquote { margin:0 0 10px; padding-left:12px; border-left:var(--fio) solid var(--sangue); font-style:italic; }
+.doc-texto blockquote p + p { margin-top:10px; }
+/* Papel timbrado pesa menos que o conteúdo (revisão do Arthur, 07/11/2026) */
+.doc-texto .timbre { font-size:.85em; line-height:1.4; font-style:italic; opacity:.8; }
 .doc-ilus { display:block; width:100%; height:auto; border-radius:3px; margin:0 0 12px; }
-.ficha .doc-texto h3 { margin:0 0 10px; font-size:10.7px; line-height:1.4; letter-spacing:.1em; }
-.doc-papel { display:block; width:100%; margin:16px 0 0; padding:0; border:0; background:none; cursor:zoom-in; }
-.doc-papel img { display:block; width:100%; height:auto; border-radius:0; margin:0; filter:drop-shadow(0 2px 5px rgba(60,40,10,.4)); }
-@media (min-width:640px) { .doc-gaveta dd, .doc-texto { font-size:14.5px; } }
+.doc-papel { display:block; width:100%; margin:16px 0 0; cursor:zoom-in; }
+.doc-papel img { display:block; width:100%; height:auto; filter:drop-shadow(0 2px 5px rgba(60,40,10,.4)); }
 .zoom { position:fixed; inset:0; z-index:50; background:#0a0705; touch-action:none; overflow:hidden; }
 .zoom img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transform-origin:50% 50%; will-change:transform; user-select:none; -webkit-user-drag:none; }
 .zoom .fechar { position:absolute; z-index:1; top:max(14px, env(safe-area-inset-top)); right:14px; display:inline-flex; color:var(--tinta-clara); background:none; border:0; font-family:var(--f-maquina); padding:10px; margin:-10px; cursor:pointer; }
-.zoom .fechar b { height:20px; border:1.33px solid var(--tinta-clara); background:#0a0705; font-size:9px; letter-spacing:.2em; padding:0 9px; line-height:19px; text-transform:uppercase; }
+.zoom .fechar b { height:20px; border:var(--fio) solid var(--tinta-clara); background:#0a0705; font-size:9px; letter-spacing:.2em; padding:0 9px; line-height:19px; text-transform:uppercase; }
 .zoom .dica { position:absolute; bottom:max(16px, env(safe-area-inset-bottom)); left:0; right:0; margin:0; text-align:center; color:var(--tinta-clara); opacity:.6; font-size:8.2px; letter-spacing:.22em; text-transform:uppercase; pointer-events:none; }
 
-/* ---------- Galeria em tela cheia ---------- */
-.lupa { position: fixed; inset: 0; z-index: 50; background: rgba(8,6,4,.94); display: flex; align-items: center; justify-content: center;
-  padding: calc(48px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
-.lupa img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 6px 30px rgba(0,0,0,.7); }
-.lupa button { position: absolute; background: none; border: 1px solid #6b5a3a; color: var(--tinta-clara); font-family: var(--f-maquina); font-size: 15px; padding: 8px 12px; cursor: pointer; border-radius: 2px; }
-.lupa .x { top: calc(10px + env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); }
-.lupa .ant { left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-.lupa .prox { right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
-.lupa .cont { position: absolute; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); color: #9a8a68; font-size: 13px; }
-
-.rodape { color: #6f6248; font-size: 12px; text-align: center; letter-spacing: .08em; }
-
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-
-/* Barra de voltar ao portal dos jogadores. Só aparece no site publicado (GitHub Pages), nunca no Portal do Mestre. */
-.ths-topo{grid-column:1 / -1;display:flex;align-items:center;justify-content:space-between;color:var(--tinta-clara);border-bottom:1.33px solid var(--tinta-clara);padding:0 1px 7px;font-family:var(--f-maquina)}
-.ths-topo a{display:inline-flex;color:inherit;text-decoration:none;padding:10px;margin:-10px}
-.ths-topo i{width:11.2px;height:11.2px;border:1.33px solid currentColor;display:grid;place-items:center}
-.ths-topo svg{width:8px;height:6px;stroke:currentColor;fill:none;stroke-width:1.33}
-.ths-topo b{height:11.2px;border:1.33px solid currentColor;border-left:0;font-size:7.2px;letter-spacing:.2em;padding:0 7px 0 8px;line-height:10px;text-transform:uppercase}
-.ths-topo span{font-size:9.3px;letter-spacing:.2em;text-transform:uppercase}
+.rodape { margin-top:22px; text-align:center; color:var(--tinta-clara); opacity:.6; font-size:7.3px; letter-spacing:.2em; text-transform:uppercase; }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }

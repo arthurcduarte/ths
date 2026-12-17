@@ -260,17 +260,18 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .doc-texto h3 { margin:0 0 10px; font-weight:700; font-size:10.7px; line-height:1.4; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); }
 /* Documento com papel: duas gavetas e o papel recortado sobre a ficha (OS/DESIGN.md, "Documento").
    Mesma peça no Caderno (5_Wiki/_layout/estilo.css): mudar nos dois. */
-.doc-abas { display:grid; grid-template-columns:1fr 1fr; gap:7.7px; }
-.doc-abas button { height:38px; border:var(--fio) solid var(--sangue); border-radius:0; background:none; color:var(--sangue); font-family:var(--f-maquina); font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; padding:0 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
+.doc-abas { display:grid; grid-template-columns:1fr 1fr; border:var(--fio) solid var(--sangue); }   /* grudado, como a tabela de identidade */
+.doc-abas button + button { border-left:var(--fio) solid var(--sangue); }
+.doc-abas button { height:38px; color:var(--sangue); font-family:var(--f-maquina); font-weight:700; font-size:10.7px; letter-spacing:.15em; text-transform:uppercase; padding:0 10px; display:flex; align-items:center; justify-content:space-between; cursor:pointer; }
 .doc-abas button .seta { stroke:currentColor; transform:rotate(-90deg); transition:transform .18s; }
 .doc-abas button[aria-expanded=true] { background:var(--sangue); color:var(--papel); }
 .doc-abas button[aria-expanded=true] .seta { transform:none; }
-.doc-gaveta { border:var(--fio) solid var(--sangue); margin-top:7.7px; padding:4px 12px; color:var(--tinta); font-family:var(--f-maquina); }
+.doc-gaveta { border:var(--fio) solid var(--sangue); border-top:0; color:var(--tinta); font-family:var(--f-maquina); }
 .doc-gaveta[hidden] { display:none; }
 .doc-gaveta dl { margin:0; }
-.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); padding-top:9px; }
-.doc-gaveta dd { margin:0; font-size:12px; line-height:1.4; padding:1px 0 10px; }
-.doc-gaveta dd + dt { background:var(--pt) 0 0/4px 2px repeat-x; }
+.doc-gaveta dt { font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sangue); -webkit-text-stroke:.35px var(--sangue); line-height:1.4; padding:6px 10px 0; }
+.doc-gaveta dd { margin:0; font-size:12px; line-height:1.4; padding:1px 10px 8px; }
+.doc-gaveta dd + dt { border-top:var(--fio) solid var(--sangue); }
 .doc-texto { padding:14px 12px 4px; font-size:12px; line-height:1.5; }
 .doc-texto p { margin:0 0 10px; }
 .doc-texto ul { margin:0 0 10px; padding:0; list-style:none; }
@@ -278,6 +279,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 .doc-texto li::before { content:''; position:absolute; left:1px; top:.62em; width:4px; height:4px; background:var(--tinta); }
 .doc-texto hr { border:0; height:2px; margin:14px 0; background:var(--pt) 0 0/4px 2px repeat-x; }
 .doc-texto blockquote { margin:0 0 10px; padding-left:12px; border-left:var(--fio) solid var(--sangue); font-style:italic; }
+.doc-texto .timbre { font-size:.87em; line-height:1.4; font-style:italic; opacity:.8; }
 .doc-papel { display:block; width:100%; margin:16px 0 0; padding:0; border:0; background:none; cursor:zoom-in; }
 .item .dentro .doc-papel img { display:block; width:100%; height:auto; border-radius:0; margin:0; filter:drop-shadow(0 2px 5px rgba(60,40,10,.4)); }
 .local { font-style:italic; font-size:12px; color:var(--tinta-clara); opacity:.85; margin:0 0 -6px; }
@@ -350,7 +352,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=bea9e782"></script>
+<script src="dados.js?v=f26fada1"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
    O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, talento ligado) fica só neste
@@ -400,7 +402,7 @@ function precarrega(o) {
   const urls = [];
   (function varre(x) {
     if (Array.isArray(x)) x.forEach(varre);
-    else if (x && typeof x === 'object') for (const k in x) { if (k === 'img' && typeof x[k] === 'string') urls.push(x[k]); else varre(x[k]); }
+    else if (x && typeof x === 'object') for (const k in x) { if ((k === 'img' || k === 'grande') && typeof x[k] === 'string') urls.push(x[k]); else varre(x[k]); }
   })([o.retrato ? { img: o.retrato } : null, o.inventario, o.guardado, o.cartas]);
   urls.filter(u => !jaBaixou.has(u)).forEach(u => {
     jaBaixou.add(u);

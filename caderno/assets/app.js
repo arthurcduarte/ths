@@ -11,54 +11,17 @@
     });
   });
 
-  // Galeria em tela cheia.
-  var botoes = Array.prototype.slice.call(document.querySelectorAll('.galeria button'));
-  if (!botoes.length) return;
-  var fontes = botoes.map(function (b) { return { src: b.getAttribute('data-grande'), alt: b.getAttribute('aria-label') || '' }; });
-  var atual = 0, lupa = null, img = null, cont = null, toqueX = null;
-
-  function mostrar(i) {
-    atual = (i + fontes.length) % fontes.length;
-    img.src = fontes[atual].src; img.alt = fontes[atual].alt;
-    cont.textContent = (atual + 1) + ' / ' + fontes.length;
-    lupa.querySelector('.ant').hidden = lupa.querySelector('.prox').hidden = fontes.length < 2;
-  }
-  function fechar() { if (lupa) { lupa.remove(); lupa = null; document.removeEventListener('keydown', teclas); } }
-  function teclas(e) {
-    if (e.key === 'Escape') fechar();
-    if (e.key === 'ArrowRight') mostrar(atual + 1);
-    if (e.key === 'ArrowLeft') mostrar(atual - 1);
-  }
-  function abrir(i) {
-    lupa = document.createElement('div');
-    lupa.className = 'lupa'; lupa.setAttribute('role', 'dialog'); lupa.setAttribute('aria-modal', 'true');
-    lupa.innerHTML = '<img alt=""><button class="x" type="button">Fechar ✕</button>' +
-      '<button class="ant" type="button">← Anterior</button><button class="prox" type="button">Próxima →</button><span class="cont"></span>';
-    img = lupa.querySelector('img'); cont = lupa.querySelector('.cont');
-    lupa.querySelector('.x').onclick = fechar;
-    lupa.querySelector('.ant').onclick = function () { mostrar(atual - 1); };
-    lupa.querySelector('.prox').onclick = function () { mostrar(atual + 1); };
-    lupa.addEventListener('click', function (e) { if (e.target === lupa) fechar(); });
-    lupa.addEventListener('touchstart', function (e) { toqueX = e.touches[0].clientX; }, { passive: true });
-    lupa.addEventListener('touchend', function (e) {
-      if (toqueX === null) return;
-      var dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
-      if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
-    });
-    document.body.appendChild(lupa);
-    document.addEventListener('keydown', teclas);
-    mostrar(i);
-    lupa.querySelector('.x').focus();
-  }
-  botoes.forEach(function (b, i) { b.addEventListener('click', function () { abrir(i); }); });
+  // Voltar de uma ficha abre a etiqueta dela (index.html#slug).
+  var alvo = location.hash && document.getElementById(location.hash.slice(1));
+  if (alvo && alvo.matches('details.etiqueta')) { alvo.open = true; alvo.scrollIntoView({ block: 'center' }); }
 })();
 
 (function(){
-  /* Barra de voltar ao portal dos jogadores: só no site publicado, fora de iframe (o Portal do Mestre tem a dele). */
-  if(window.top!==window||!/\.github\.io$/.test(location.hostname))return;
+  /* Capa: barra que volta ao portal dos jogadores. Só no site publicado, fora de iframe (o Portal do Mestre tem a dele). */
+  if(window.top!==window||!/\.github\.io$/.test(location.hostname)||!document.body.classList.contains('pg-capa'))return;
   var p=location.pathname,i=p.indexOf('/caderno/'),m=document.querySelector('.mesa');
   if(i<0||!m)return;
-  var a=document.createElement('nav');a.className='ths-topo';
+  var a=document.createElement('nav');a.className='topo';
   a.innerHTML='<a href="'+p.slice(0,i+1)+'"><i><svg viewBox="0 0 8 6"><path d="M8 3H.6M3 .5.6 3 3 5.5"/></svg></i><b>Portal</b></a><span>Caderno de Campo</span>';
   m.insertBefore(a,m.firstChild);
 })();
@@ -94,4 +57,20 @@
     Z.addEventListener('wheel',function(e){e.preventDefault();em(s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY);},{passive:false});
     document.addEventListener('keydown',tecla);document.body.style.overflow='hidden';document.body.appendChild(Z);Z.querySelector('.fechar').focus();
   });
+})();
+
+(function(){
+  /* Imagens prontas antes do toque, como no site dos jogadores: a capa baixa e decodifica as fotos das etiquetas
+     e as imagens dos documentos; a página do documento já deixa pronta a versão do zoom. PRONTAS impede o descarte. */
+  var PRONTAS=window.PRONTAS=[];
+  function decodifica(im){return im.decode?im.decode().catch(function(){}):Promise.resolve();}
+  function baixa(u){var im=new Image();im.decoding='async';im.src=u;PRONTAS.push(im);return decodifica(im);}
+  function comeca(){
+    document.querySelectorAll('.etiqueta .foto').forEach(decodifica);
+    var p=document.getElementById('precarrega'),z=document.querySelector('.doc-papel');
+    var lista=p&&p.dataset.imagens?p.dataset.imagens.split('|'):[];
+    if(z)lista.push(z.getAttribute('data-grande'));
+    lista.reduce(function(antes,u){return antes.then(function(){return baixa(u);});},Promise.resolve());
+  }
+  if(document.readyState==='complete')comeca();else addEventListener('load',comeca);
 })();
