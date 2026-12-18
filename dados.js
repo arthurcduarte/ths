@@ -2783,7 +2783,7 @@ window.DADOS = {
      "img": "img/cartao-de-acesso-da-caduceus.webp?v=08bbadd8"
     },
     {
-     "nome": "O relatório sobre a Sonhadora (Recurso NY 5)",
+     "nome": "O relatório sobre a Sonhadora",
      "doc": {
       "img": "img/ny5-relatorio-goncalves-papel-tela.webp?v=b96d22b4",
       "grande": "img/ny5-relatorio-goncalves-papel.webp?v=376a0e7d",
