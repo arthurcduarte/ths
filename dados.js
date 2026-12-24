@@ -2910,7 +2910,7 @@ window.DADOS = {
      "locais_importantes": "A redação do Herald Tribune",
      "pertences_queridos": "A câmera Leica II",
      "caracteristicas": "Curioso, pacífico",
-     "ferimentos_e_cicatrizes": "Perdeu o mamilo esquerdo num ataque do Blitzzkrieg (15/11/2026)",
+     "ferimentos_e_cicatrizes": "Não consta",
      "fobias_e_manias": "Não consta",
      "historia": "Na Grande Guerra foi operador de rádio e fotógrafo de reconhecimento no front francês. Depois, correspondente do Herald Tribune nos Bálcãs e na guerra civil chinesa. Publicou o livro \"Sombras do Oriente\", que lhe rendeu uma cátedra de História Contemporânea e Jornalismo na Columbia. Largou a sala de aula em 1932 e voltou à redação, onde conheceu a Helena Rossi. Quando ela sumiu investigando a Fundação Caduceus, ele achou no apartamento dela a última anotação: ia ao Edifício Meadham. No mesmo dia, um bilhete da família Bonanno: o primo Joseph tinha um trabalho para ele. Texto completo em background.md, nesta pasta.\n"
     },
