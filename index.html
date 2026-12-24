@@ -111,6 +111,15 @@ p { margin:0; }
   background:var(--pt) 0 100%/4px 2px repeat-x; line-height:1.1; }
 .botoes a .seta { position:absolute; right:5px; bottom:3px; transform:rotate(-90deg); }
 
+/* Histórico: card de papel separado, embaixo da identidade; o toque abre no lugar */
+.hist .dentro { border-bottom:0; margin-bottom:10px; }
+.hist h3 { font-weight:700; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--sangue); padding:14px 5px 0; }
+.hist section + section { background:var(--pt) 0 0/4px 2px repeat-x; }
+.hist ul { list-style:none; margin:0; padding:5px 5px 13px; }
+.hist li { position:relative; padding-left:15px; font-size:13px; line-height:1.45; }
+.hist li + li { margin-top:7px; }
+.hist li::before { content:''; position:absolute; left:1px; top:.6em; width:4px; height:4px; background:var(--tinta); }
+
 /* Fichas: blocos que abrem e fecham */
 details.area > summary { list-style:none; cursor:pointer; position:relative; padding:14px 30px 11px; text-align:center; user-select:none; }
 details.area > summary::-webkit-details-marker { display:none; }
@@ -363,7 +372,7 @@ details.area:not([open]) > summary .seta { transform:rotate(-90deg); }
 <div class="mesa" id="mesa"></div>
 <div class="pop" id="pop" hidden></div>
 <div class="zoom" id="zoom" hidden><button class="fechar" data-z="fecha" aria-label="Fechar"><b>Fechar ×</b></button><img id="zoom-img" alt="Foto do grupo"><p class="dica">Dois dedos para ampliar</p></div>
-<script src="dados.js?v=93c1adfd"></script>
+<script src="dados.js?v=d17bc212"></script>
 <script>
 /* Navegação por # : #/ (portal) · #/<pj> · #/<pj>/ficha · #/<pj>/inventario · #/<pj>/cartas
    O que o jogador mexe (PV, PM, sanidade, sorte, armadura, munição, quantidade de item, talento ligado) fica só neste
@@ -433,7 +442,11 @@ function area() {
     (pj.ficha ? cel('Cidade natal', f.nascimento) + cel('Idade', f.idade) + cel('Peso', f.peso) + cel('Altura', f.altura, 'ult') +
       cel('Ocupação', f.ocupacao, 'meia') + cel('Arquétipo', f.arquetipo, 'meia ult') : '') + '</div>' +
     (pj.ficha ? '<nav class="botoes">' + [['ficha', 'Ficha'], ['inventario', 'Inventário'], ['cartas', 'Cards']].map(b => '<a href="#/' + pj.slug + '/' + b[0] + '"><span>' + b[1] + '</span>' + SETA + '</a>').join('') + '</nav>'
-      : '<p class="vazio" style="margin-top:10px;color:var(--tinta)">A ficha deste personagem ainda não foi passada para o sistema.</p>') + '</section>';
+      : '<p class="vazio" style="margin-top:10px;color:var(--tinta)">A ficha deste personagem ainda não foi passada para o sistema.</p>') + '</section>' + historico(f.historico || []);
+}
+function historico(h) {
+  return h.length ? '<details class="area hist papel"><summary><h2 class="titulo">Histórico</h2>' + SETA + '</summary><div class="dentro">' +
+    h.map(g => '<section><h3>' + esc(g.onde) + '</h3><ul>' + g.fatos.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></section>').join('') + '</div></details>' : '';
 }
 function bloco(id, titulo, dentro) {
   return '<details class="area azul" data-area="' + id + '"' + (E.areas[id] ? ' open' : '') + '><summary><h2 class="titulo">' + titulo + '</h2>' + SETA + '</summary><div class="dentro">' + dentro + '</div></details>';

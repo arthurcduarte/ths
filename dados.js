@@ -393,7 +393,59 @@ window.DADOS = {
      "ferimentos_e_cicatrizes": "Rosto com cicatrizes profundas",
      "fobias_e_manias": "Ofidiofobia (adquirida em Oklahoma, no templo de Yig)",
      "historia": "Serviu na 1ª Guerra e ficou totalmente traumatizado. Viciado em adrenalina, virou investigador. Muito bom de tiro e meio maluco: conta muitas histórias e casos de guerra, e por vezes é difícil entender se é verdade, delírio ou se ele está se gabando. Alistou-se na Caduceus para atuar na Guerra do Chaco, porque estava precisando de ação. Cabeça quente e estourado.\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Bolívia",
+      "fatos": [
+       "Matou uma cobra gigante no templo, ao lado do O'Donnel."
+      ]
+     },
+     {
+      "onde": "Bornéu",
+      "fatos": [
+       "Fuzilou as criaturas-morcego de dentro do avião, e a fuselagem junto."
+      ]
+     },
+     {
+      "onde": "Oklahoma",
+      "fatos": [
+       "Prendeu o xerife numa briga de bar, dizendo ser da Interpol.",
+       "Surtou no templo de Yig. Saiu de lá com pavor de cobra."
+      ]
+     },
+     {
+      "onde": "Nova York, maio",
+      "fatos": [
+       "Jogou o distintivo da polícia londrina no lago do Central Park."
+      ]
+     },
+     {
+      "onde": "Islândia",
+      "fatos": [
+       "Salvou a aldeia com o Ahmet, antes da erupção."
+      ]
+     },
+     {
+      "onde": "Mar do Norte",
+      "fatos": [
+       "Virou líder da equipe por ordem do Gonçalves e decidiu não entregar o Zapata."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Achou no 7º andar a carta em português.",
+       "Encarou o Gonçalves com quatro granadas amarradas ao corpo."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Capotou um carro da Caduceus com uma granada. Levou um tiro no pé."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
@@ -906,7 +958,55 @@ window.DADOS = {
      "ferimentos_e_cicatrizes": "Uma dermatite nos cotovelos, parecida com psoríase, que surgiu quando tentou exorcizar o Blitzzkrieg do Zapata na fuga da Islândia. Marcas de autoflagelação nas costas.\n",
      "fobias_e_manias": "Aperta o terço nas mãos quando fica inseguro.",
      "encontros_estranhos": "Além dos demônios que exorcizou ao longo da vida, exorcizou uma possessão de Yig, salvando a esposa do ferreiro Bill, em Bingham, Oklahoma.\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Bolívia",
+      "fatos": [
+       "Tentava manter a telecinese em segredo, mas os colegas perceberam quando ele a usou contra os soldados."
+      ]
+     },
+     {
+      "onde": "Bornéu",
+      "fatos": [
+       "Esmagou uma criatura-morcego por telecinese, com a caixa que escondia a bomba do Shapiro.",
+       "Catequizou um carniçal.",
+       "Expôs-se à doença ao socorrer uma contaminada. Adoeceu na volta e ficou internado na Caduceus, com o O'Donnel."
+      ]
+     },
+     {
+      "onde": "Oklahoma",
+      "fatos": [
+       "Enfrentou o reverendo Kornfield num debate teológico.",
+       "Exorcizou a esposa do ferreiro Bill.",
+       "Jogou o Cetro da Serpente pela janela do carro, fugindo da polícia."
+      ]
+     },
+     {
+      "onde": "Nova York, maio",
+      "fatos": [
+       "Sonhou com uma capela de ossos e reencontrou o professor Olavo."
+      ]
+     },
+     {
+      "onde": "Mar do Norte",
+      "fatos": [
+       "Entrou na mente do Zapata, perdeu a disputa e desmaiou. Ficou com marcas nos cotovelos."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Acendeu a dinamite que destruiu dois andares do Edifício Meadham."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Ergueu a moto por telecinese sobre um caminhão de bombeiros. Terminou com as pernas destruídas no asfalto."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
@@ -1438,7 +1538,71 @@ window.DADOS = {
      "ferimentos_e_cicatrizes": "Nariz quebrado algumas vezes. Nós dos dedos com pequenas fraturas, hoje cobertos por uma pele escamosa. Pele marcada pelo sol. Cicatriz grande no abdômen, \"preenchida\" por uma pele escamosa, quase como um queloide, que se mistura com a pele humana.\n",
      "fobias_e_manias": "Enrola e desenrola as bandagens que usa nos punhos e nos dedos para lutar quando está pensativo.\n",
      "historia": "Filho de colonos irlandeses, perdeu a mãe muito cedo para a gripe espanhola e foi criado pelo pai, que afogava a solidão no fundo do copo de uísque. De dia ajudava o pai na fazenda; à noite brilhava nos ringues de luta clandestina. Ganhou o apelido de \"The Freak\" pelo estilo impiedoso de lutar e pela enorme resistência física, que contrastam com o jeito descontraído e amigável fora do ringue. Em Nova York se envolveu com a Cecile, filha do Frank Caroll, num romance escondido e complicado. Conteve a fúria do pai da moça vendendo a honra em lutas combinadas, até vencer a principal luta do ano, em que devia cair no quinto assalto. A Máfia passou a persegui-lo; ele fugiu para sobreviver e se alistou na Caduceus para a missão da Bolívia, para sumir de Nova York por um tempo.\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Antes da Caduceus",
+      "fatos": [
+       "Venceu a luta que devia perder, fugiu com o dinheiro e se alistou para sumir de Nova York."
+      ]
+     },
+     {
+      "onde": "Bolívia",
+      "fatos": [
+       "Matou uma cobra gigante no templo, ao lado do Hawkes."
+      ]
+     },
+     {
+      "onde": "Nova York, abril",
+      "fatos": [
+       "Fugindo da Máfia, participou de lutas clandestinas e rondou o Bella Donna para ver a Cecile de longe."
+      ]
+     },
+     {
+      "onde": "Bornéu",
+      "fatos": [
+       "Caiu num poço e achou ali a prova de que a água tinha sido contaminada.",
+       "Foi esfaqueado na barriga pelo falso Shapiro. Depois de tratada pela Caduceus, a ferida cicatrizou com pele de serpente."
+      ]
+     },
+     {
+      "onde": "Oklahoma",
+      "fatos": [
+       "Num momento de dificuldade, ganhou do Raul o terço da irmã dele."
+      ]
+     },
+     {
+      "onde": "Nova York, maio",
+      "fatos": [
+       "Reencontrou o amigo Mook, venceu o torneio de luta, aceitou o trabalho da Máfia e beijou a Cecile."
+      ]
+     },
+     {
+      "onde": "Islândia",
+      "fatos": [
+       "Quebrou num troll gigante o taco de beisebol que tinha ganhado do Zapata.",
+       "Ouviu da Rose Meadham, numa tela, que a Caduceus também é do povo serpente."
+      ]
+     },
+     {
+      "onde": "Mar do Norte",
+      "fatos": [
+       "Recusou a aliança do Blitzzkrieg e jurou matar o Zapata."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Partiu para cima do segurança do Gonçalves. Ali acabou a relação com a Caduceus."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Passou de moto por cima de um caminhão de bombeiros, com o Raul na garupa. O Canning destruiu a moto."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
@@ -1988,7 +2152,58 @@ window.DADOS = {
      "ferimentos_e_cicatrizes": "Perdeu dois dedos da mão direita num confronto com o xerife de Bingham, Oklahoma",
      "fobias_e_manias": "Tem um tique nervoso no olho direito",
      "historia": "Enquanto estudava os pergaminhos que o avô encontrou numa escavação, ficou obcecado por aquele conhecimento novo. Na biblioteca, um aluno mimado e mal-caráter o interrompia com soberba. Sem perceber, sem entender, algo aconteceu quando o Ahmet perdeu a calma, e o rapaz saiu gravemente ferido. O Ahmet nunca entendeu direito o que houve. Anos depois, num interlúdio, a lembrança daquela cena lhe permitiu usar o Uso espontâneo de Mythos. Feitiços e poderes: Invocar e Vincular Prole Amorfa; Uso espontâneo de Mythos.\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Bolívia",
+      "fatos": [
+       "Pegou no templo os pergaminhos que contam a guerra do povo serpente."
+      ]
+     },
+     {
+      "onde": "Nova York, abril",
+      "fatos": [
+       "Uma arma serpentoide que trouxe da Bolívia explodiu na cara dele."
+      ]
+     },
+     {
+      "onde": "Bornéu",
+      "fatos": [
+       "Quando o falso Shapiro se transformou numa Prole Amorfa, controlou a criatura e a fez levar a bomba para o abismo."
+      ]
+     },
+     {
+      "onde": "Oklahoma",
+      "fatos": [
+       "Levou um tiro do xerife e perdeu dois dedos da mão direita."
+      ]
+     },
+     {
+      "onde": "Nova York, maio",
+      "fatos": [
+       "Mergulhado em estudo e opioides, saiu do próprio corpo, viajou até Mu e viu a Cidadela.",
+       "Aprendeu a invocar e vincular uma Prole Amorfa."
+      ]
+     },
+     {
+      "onde": "Islândia",
+      "fatos": [
+       "Salvou a aldeia com o Hawkes, antes da erupção."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Seguiu um caminhão com o Moretti e achou o armazém de Red Hook."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Dirigiu o Ford roubado e atropelou quatro pessoas de um cortejo fúnebre."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
@@ -2698,7 +2913,32 @@ window.DADOS = {
      "ferimentos_e_cicatrizes": "Perdeu o mamilo esquerdo num ataque do Blitzzkrieg (15/11/2026)",
      "fobias_e_manias": "Não consta",
      "historia": "Na Grande Guerra foi operador de rádio e fotógrafo de reconhecimento no front francês. Depois, correspondente do Herald Tribune nos Bálcãs e na guerra civil chinesa. Publicou o livro \"Sombras do Oriente\", que lhe rendeu uma cátedra de História Contemporânea e Jornalismo na Columbia. Largou a sala de aula em 1932 e voltou à redação, onde conheceu a Helena Rossi. Quando ela sumiu investigando a Fundação Caduceus, ele achou no apartamento dela a última anotação: ia ao Edifício Meadham. No mesmo dia, um bilhete da família Bonanno: o primo Joseph tinha um trabalho para ele. Texto completo em background.md, nesta pasta.\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Antes do grupo",
+      "fatos": [
+       "A Helena Rossi sumiu. No diário dela, a última anotação era uma visita ao Edifício Meadham."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Aceitou vigiar o grupo a pedido do primo, Giuseppe Bonanno, chefe da Máfia.",
+       "Abordou o grupo no Central Park e foi mal recebido.",
+       "Ouviu da Dolores que a Helena esteve mesmo no prédio.",
+       "Achou a casa do Mook arrombada, com o O'Donnel.",
+       "Fotografou o caminhão da Caduceus e o seguiu até o armazém de Red Hook."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Fez trégua com o Zapata, que reconheceu nele o cheiro do Héctor.",
+       "Abriu um fichário trancado no 7º andar e achou o relatório sobre a Tyranissh."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
@@ -3230,7 +3470,51 @@ window.DADOS = {
      "fobias_e_manias": "Pega \"gorjetas\": não resiste a um objeto que brilha. Depois de Bingham, passou a ter pesadelos acordado (\"Tengo pesadillas cuando estoy despierto\") e chegou a ouvir gente falando a língua das serpentes.\n",
      "encontros_estranhos": "Em Bingham, Oklahoma, viu o corpo do reverendo Kornfield em chamas. Na Islândia, tocou um cilindro da base do povo serpente e libertou a mente de um Mi-Go, o Blitzzkrieg, que desde então vive no corpo dele.\n",
      "historia": "Começou em Cali, ainda menino, em pequenos furtos e na venda de mercadoria clandestina. Virou um contrabandista experiente, por rio, céu e estrada: pilota aviões e barcos pequenos e entende de mecânica. Certa vez descobriu que a carga era uma adolescente levada para os Estados Unidos e a libertou; o cliente quase o matou, e foram meses de fuga. Desde então confere a carga antes de qualquer serviço. Noutra ocasião, sem receber o combinado, aceitou uma das joias contrabandeadas como pagamento e escolheu uma runa dourada de desenho místico: El Runa de Zapa. Vive por conta própria, sem família, disposto a aproveitar a vida ao máximo: \"¡Javier Zapata nunca morirá en una cama!\"\n"
-    }
+    },
+    "historico": [
+     {
+      "onde": "Bolívia",
+      "fatos": [
+       "Achou um quartzo e levou como gorjeta."
+      ]
+     },
+     {
+      "onde": "Oklahoma",
+      "fatos": [
+       "Depois do exorcismo da esposa do Bill, a runa dele começou a brilhar.",
+       "Deu uma dinamite a um bêbado. A explosão matou o reverendo Kornfield.",
+       "Arrancou a cabeça do reverendo e a entregou à Caduceus: \"Qualquer coisa, pergunta pra ele\".",
+       "Roubou a runa de volta do Raul."
+      ]
+     },
+     {
+      "onde": "Nova York, maio",
+      "fatos": [
+       "Resgatou o cachorro Héctor Castro de um covil da Noite Interior.",
+       "Fazendo contrabando, conheceu o Bonventre e se aproximou da Máfia."
+      ]
+     },
+     {
+      "onde": "Islândia",
+      "fatos": [
+       "Tocou um cilindro da base e foi possuído pelo Blitzzkrieg.",
+       "Já possuído, ativou a autodestruição da base e se feriu na lava."
+      ]
+     },
+     {
+      "onde": "Nova York, junho",
+      "fatos": [
+       "Achou o barracão revirado. A runa tinha sumido.",
+       "Uma foto do grupo lhe devolveu a lucidez, e ele fez um acordo com o Blitzzkrieg."
+      ]
+     },
+     {
+      "onde": "A fuga",
+      "fatos": [
+       "Entrou no Edifício Meadham pelo buraco da explosão e fez trégua com o Moretti."
+      ]
+     }
+    ]
    },
    "inventario": [
     {
