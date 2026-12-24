@@ -3479,6 +3479,12 @@ window.DADOS = {
       ]
      },
      {
+      "onde": "Bornéu",
+      "fatos": [
+       "Pilotou o avião com as criaturas-morcego rasgando a fuselagem em pleno voo."
+      ]
+     },
+     {
       "onde": "Oklahoma",
       "fatos": [
        "Depois do exorcismo da esposa do Bill, a runa dele começou a brilhar.",
