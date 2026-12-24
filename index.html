@@ -57,6 +57,7 @@ p { margin:0; }
 .seta { width:9px; height:10px; flex:none; stroke:var(--sangue); fill:none; stroke-width:var(--fio); }
 .num { font-family:var(--f-titulo); -webkit-text-stroke:.4px var(--tinta); color:var(--tinta); }
 .rotulo { font-size:8.2px; letter-spacing:.22em; text-transform:uppercase; color:var(--tinta-clara); opacity:.8; margin:8px 0 -6px; }
+.rotulo.sec { font-size:16.4px; line-height:1.2; letter-spacing:.18em; opacity:1; margin:18px 0 -2px; }   /* Na bolsa, Guardado: o dobro do rótulo comum */
 
 /* Barra do topo */
 .topo { display:flex; align-items:center; justify-content:space-between; color:var(--tinta-clara); border-bottom:var(--fio) solid var(--tinta-clara); padding:0 1px 7px; }
@@ -524,8 +525,8 @@ function gavetas(d, nome) {
 function inventario() {
   const gu = (pj.guardado || []).filter(g => g.itens.length);
   mesa.innerHTML = topo('#/' + pj.slug, pj.nome) + '<h1 class="pagina">Inventário</h1>' +
-    '<p class="rotulo">Na bolsa</p>' + (pj.inventario.length ? pj.inventario.map(it => itemInv(it, 1)).join('') : '<p class="vazio">Nada na bolsa.</p>') +
-    '<p class="rotulo">Guardado</p>' + (gu.length ? gu.map(g => (g.local ? '<p class="local">' + esc(g.local) + '</p>' : '') + g.itens.map(it => itemInv(it)).join('')).join('') : '<p class="vazio">Nada guardado.</p>');
+    '<p class="rotulo sec">Na bolsa</p>' + (pj.inventario.length ? pj.inventario.map(it => itemInv(it, 1)).join('') : '<p class="vazio">Nada na bolsa.</p>') +
+    '<p class="rotulo sec">Guardado</p>' + (gu.length ? gu.map(g => (g.local ? '<p class="local">' + esc(g.local) + '</p>' : '') + g.itens.map(it => itemInv(it)).join('')).join('') : '<p class="vazio">Nada guardado.</p>');
 }
 // Markdown curto dos cards (seção "## Texto"): ### título · #### subtítulo · - lista · 1. passo numerado · **negrito** · *linha em itálico* · !! fecho
 function md(t) {
